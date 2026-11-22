@@ -46,7 +46,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
             className="max-w-[1100px] text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]"
           >
             Have a product in mind?{" "}
-            <span className="serif-italic relative inline-block font-normal text-white">
+            <span className="serif-italic relative inline-block font-normal text-strong">
               Let&apos;s build it.
               <DrawUnderline />
             </span>
@@ -85,7 +85,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
             {contact.whatsapp && (
               <a
                 href={`tel:${contact.whatsapp.replace(/\s/g, "")}`}
-                className="-mt-3 inline-flex self-start font-mono text-sm text-muted hover:text-white"
+                className="-mt-3 inline-flex self-start font-mono text-sm text-muted hover:text-strong"
               >
                 {contact.whatsapp}
               </a>

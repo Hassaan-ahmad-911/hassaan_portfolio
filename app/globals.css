@@ -1,23 +1,37 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow the theme toggle (html[data-theme="dark"]), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ── Design tokens ─────────────────────────────────────────── */
+/* Light theme is the default. The names are roles, not colours:
+   ink = page background, fg = text, line = borders, so every component
+   flips with the theme. The dark values live in [data-theme="dark"] below. */
 @theme {
-  /* Monochrome palette: near-black → charcoal → white.
-     Text tokens all pass WCAG AA on every background token. */
-  --color-ink: #0a0a0b;
-  --color-ink-2: #0c0c0d;
-  --color-surface: #0f0f11;
-  --color-surface-2: #111113;
-  --color-raised: #18181b;
-  --color-line: #1e1e22;
-  --color-line-2: #26262a;
-  --color-line-3: #2e2e33;
-  --color-line-4: #3a3a40;
-  --color-dim: #5a5a62; /* decorative only — never for text */
-  --color-subtle: #85858f; /* 5.4:1 on ink */
-  --color-muted: #a1a1aa; /* 7.7:1 on ink */
-  --color-fg-2: #c9c9cf;
-  --color-fg: #ededef; /* 16.9:1 on ink */
+  --color-ink: #ffffff; /* page background */
+  --color-ink-2: #f7f7f8; /* alternate section background */
+  --color-surface: #ffffff; /* cards */
+  --color-surface-2: #f4f4f5; /* chips, tags, pressed areas */
+  --color-surface-3: #f4f4f5; /* row hover, stacked "layer" plate */
+  --color-sunken: #f4f4f5; /* screenshot wells, browser bars */
+  --color-plate: #ebebee; /* lowest "layer" plate behind screenshots */
+  --color-raised: #ffffff; /* inputs, screenshot frames */
+  --color-line: #e4e4e7; /* borders / dividers */
+  --color-line-2: #e7e7ea; /* card borders */
+  --color-line-3: #dcdce0;
+  --color-line-4: #d4d4d8; /* stronger borders: secondary buttons, inputs */
+  --color-grid: #f0f0f2; /* hero grid lines */
+  --color-dim: #a1a1aa; /* decorative only — never for text */
+  --color-subtle: #6b6b73; /* labels — 5.3:1 on white, 4.8:1 on #f4f4f5 (spec #71717a was 4.39:1 there) */
+  --color-muted: #52525b; /* secondary text — 7.7:1 on white */
+  --color-fg-2: #3f3f46; /* 10:1 on white */
+  --color-fg: #0f0f10; /* primary text — 19:1 on white */
+  --color-strong: #0f0f10; /* emphasis (italic accents, hovers) */
+  --color-btn-hover: #27272a; /* primary button hover fill */
+  --color-ghost-hover: #f4f4f5; /* secondary button hover fill */
+  --color-ghost-hover-fg: #0f0f10;
+  --color-wheel: #3f3f46;
+  --color-wheel-2: #18181b;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -78,13 +92,68 @@
   }
 }
 
+/* Non-colour theme values (shadows, glows) — plain variables so they can flip too. */
+:root {
+  --glow: rgba(15, 15, 16, 0.045); /* card spotlight */
+  --hero-glow: rgba(15, 15, 16, 0.05);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 40px rgba(0, 0, 0, 0.1);
+  --shadow-float: 0 10px 30px rgba(15, 15, 16, 0.22);
+  --shadow-cart: 0 6px 14px rgba(15, 15, 16, 0.16);
+  --photo-shadow: drop-shadow(0 18px 28px rgba(15, 15, 16, 0.14));
+}
+
+/* Dark theme (toggle in the header) and the dark footer: the original palette. */
+:root[data-theme="dark"],
+[data-tone="dark"] {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #0c0c0d;
+  --color-surface: #0f0f11;
+  --color-surface-2: #111113;
+  --color-surface-3: #151517;
+  --color-sunken: #121214;
+  --color-plate: #111113;
+  --color-raised: #18181b;
+  --color-line: #1e1e22;
+  --color-line-2: #26262a;
+  --color-line-3: #2e2e33;
+  --color-line-4: #3a3a40;
+  --color-grid: #141417;
+  --color-dim: #5a5a62;
+  --color-subtle: #85858f; /* 5.4:1 on ink */
+  --color-muted: #a1a1aa; /* 7.7:1 on ink */
+  --color-fg-2: #c9c9cf;
+  --color-fg: #ededef; /* 16.9:1 on ink */
+  --color-strong: #ffffff;
+  --color-btn-hover: #ffffff;
+  --color-ghost-hover: #ededef;
+  --color-ghost-hover-fg: #0a0a0b;
+  --color-wheel: #3a3a40;
+  --color-wheel-2: #26262a;
+  --glow: rgba(255, 255, 255, 0.07);
+  --hero-glow: transparent;
+  --shadow-card: 0 0 #0000;
+  --shadow-card-hover: 0 0 #0000;
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --shadow-cart: 0 6px 14px rgba(0, 0, 0, 0.5);
+  --photo-shadow: drop-shadow(0 0 0 transparent);
+}
+/* The light theme's dark footer is a touch softer than pure ink. */
+:root:not([data-theme="dark"]) [data-tone="dark"] {
+  --color-ink: #0f0f10;
+}
+
 /* ── Base ──────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: dark only;
+    /* "only" stops phone browsers from force-darkening (or lightening) the chosen theme. */
+    color-scheme: light only;
     -webkit-text-size-adjust: 100%;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark only;
   }
   body {
     @apply bg-ink text-fg font-sans antialiased;
@@ -131,7 +200,7 @@
 }
 
 @utility striped {
-  background: repeating-linear-gradient(135deg, #141416 0 10px, #111113 10px 20px);
+  background: repeating-linear-gradient(135deg, var(--color-sunken) 0 10px, var(--color-surface-2) 10px 20px);
 }
 
 @utility mask-fade-x {
@@ -157,6 +226,8 @@ html.js [data-reveal][data-shown]:not([data-done]) {
 /* ── Hero particle portrait ────────────────────────────────── */
 /* The real photo stays hidden while the particles show it (visible without JS). */
 .portrait-photo {
+  /* Soft shadow under the cut-out so it lifts off the white page (no-op in dark theme). */
+  filter: grayscale(0.15) var(--photo-shadow);
   transition: opacity 0.8s var(--ease-out-expo);
 }
 html.js .portrait-photo[data-hidden="true"] {

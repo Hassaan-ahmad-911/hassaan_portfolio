@@ -32,7 +32,7 @@ function Pitch() {
   return (
     <>
       {before}
-      <span className="serif-italic text-[1.15em] text-white">{profile.pitchEmphasis}</span>
+      <span className="serif-italic text-[1.15em] text-strong">{profile.pitchEmphasis}</span>
       {after}
     </>
   );
@@ -44,18 +44,23 @@ export function Hero() {
 
   return (
     <section id="top" aria-label="Introduction" className="relative overflow-hidden">
-      {/* The particle canvas is portalled in here so dots can start anywhere in the hero */}
-      <div id="hero-particles" aria-hidden="true" className="pointer-events-none absolute inset-0" />
-
+      {/* Soft grey glow behind the portrait so the white hero doesn't feel flat (off in dark theme) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_60%_at_76%_46%,var(--hero-glow),transparent_72%)]"
+      />
       {/* 12-column grid lines that draw down on load */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto hidden max-w-7xl grid-cols-12 gap-x-6 px-8 md:grid"
       >
         {Array.from({ length: 12 }, (_, i) => (
-          <span key={i} className="intro-draw-y block border-l border-[#141417] last:border-r" style={d(i * 0.05)} />
+          <span key={i} className="intro-draw-y block border-l border-grid last:border-r" style={d(i * 0.05)} />
         ))}
       </div>
+
+      {/* The particle canvas is portalled in here so dots can start anywhere in the hero (above the grid lines) */}
+      <div id="hero-particles" aria-hidden="true" className="pointer-events-none absolute inset-0" />
 
       <div className="relative mx-auto flex max-w-7xl flex-wrap items-end gap-14 px-4 pb-16 pt-14 sm:px-8 md:gap-16 md:pb-[72px] md:pt-24">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-8">

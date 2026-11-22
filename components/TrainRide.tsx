@@ -310,7 +310,7 @@ export function TrainRide() {
     <section
       ref={sectionRef}
       aria-labelledby="ride-h"
-      className={cn("relative border-t border-line", reduce ? "h-[100svh]" : "h-[260svh]")}
+      className={cn("relative border-t border-line bg-ink-2", reduce ? "h-[100svh]" : "h-[260svh]")}
     >
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-16 pt-20 sm:justify-start sm:pb-0 sm:pt-0">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 text-center sm:gap-5 sm:pt-28">
@@ -321,7 +321,7 @@ export function TrainRide() {
             Portfolio &apos;26
           </p>
           <h2 id="ride-h" className="text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.02] tracking-[-0.035em]">
-            Hop on — <span className="serif-italic text-white">enjoy the ride.</span>
+            Hop on — <span className="serif-italic text-strong">enjoy the ride.</span>
           </h2>
         </div>
 
@@ -353,7 +353,7 @@ export function TrainRide() {
                   {/* Letter block — leans back with speed */}
                   <div
                     className={cn(
-                      "grid origin-bottom place-items-center rounded-[22%] font-semibold shadow-[0_6px_14px_rgba(0,0,0,0.5)] will-change-transform",
+                      "grid origin-bottom place-items-center rounded-[22%] font-semibold shadow-(--shadow-cart) will-change-transform",
                       i < profile.trainWords.indexOf(" ") || profile.trainWords.indexOf(" ") === -1
                         ? "bg-fg text-ink"
                         : "border border-line-4 bg-raised text-fg",
@@ -369,7 +369,7 @@ export function TrainRide() {
                   </div>
                   {/* Cart body + wheels */}
                   <div
-                    className="relative mx-auto -mt-[12%] rounded-b-[30%] rounded-t-sm bg-linear-to-b from-[#3a3a40] to-[#26262a]"
+                    className="relative mx-auto -mt-[12%] rounded-b-[30%] rounded-t-sm bg-linear-to-b from-wheel to-wheel-2"
                     style={{ width: cartSize * 0.92, height: cartSize * 0.4 }}
                   >
                     <span className="absolute -bottom-[3px] left-[18%] size-[22%] min-h-1.5 min-w-1.5 rounded-full border border-dim bg-ink" />

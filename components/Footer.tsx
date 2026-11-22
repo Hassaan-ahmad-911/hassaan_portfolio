@@ -2,16 +2,17 @@ import { profile } from "@/data/portfolio";
 import { ArrowUp } from "./ui/Icons";
 import { Reveal } from "./ui/Reveal";
 
+/** data-tone="dark": the footer keeps the dark palette in both themes — a solid end to the page. */
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-line">
+    <footer data-tone="dark" className="overflow-hidden border-t border-line bg-ink text-fg">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 pt-8 sm:px-8">
         <p className="font-mono text-xs text-subtle">
           © {new Date().getFullYear()} {profile.name} · Built with Next.js, deployed on Vercel
         </p>
         <a
           href="#top"
-          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted hover:text-white"
+          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted hover:text-strong"
         >
           Back to top
           <ArrowUp size={14} className="transition-[translate] duration-500 ease-out-expo group-hover:-translate-y-1" />

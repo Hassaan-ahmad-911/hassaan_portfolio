@@ -13,7 +13,7 @@ export function NextPage({ current }: { current: string }) {
       <Reveal>
         <Link
           href={next.href}
-          className="group relative isolate flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl border border-line-2 bg-surface p-7 transition-colors duration-500 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-fg before:transition-transform before:duration-700 before:ease-out-expo hover:border-fg hover:before:translate-y-0 sm:p-10"
+          className="group relative isolate flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl border border-line-2 bg-surface p-7 shadow-(--shadow-card) transition-colors duration-500 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-fg before:transition-transform before:duration-700 before:ease-out-expo hover:border-fg hover:before:translate-y-0 sm:p-10"
         >
           <span className="flex flex-col gap-2.5">
             <span className="eyebrow transition-colors duration-500 group-hover:text-ink">Next page</span>

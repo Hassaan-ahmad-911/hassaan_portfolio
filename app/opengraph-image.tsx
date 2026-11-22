@@ -19,22 +19,22 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#0a0a0b",
-          color: "#ededef",
+          background: "#ffffff",
+          color: "#0f0f10",
           padding: 64,
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, color: "#a1a1aa" }}>
-            <div style={{ width: 12, height: 12, borderRadius: 12, background: "#ffffff" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, color: "#52525b" }}>
+            <div style={{ width: 12, height: 12, borderRadius: 12, background: "#0f0f10" }} />
             {profile.availabilityLabel}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -5, lineHeight: 0.95 }}>{profile.name}</div>
-            <div style={{ fontSize: 36, color: "#c9c9cf", marginTop: 24 }}>{`${profile.role} · Web · Mobile · AI`}</div>
+            <div style={{ fontSize: 36, color: "#3f3f46", marginTop: 24 }}>{`${profile.role} · Web · Mobile · AI`}</div>
           </div>
-          <div style={{ display: "flex", gap: 14, fontSize: 22, color: "#85858f" }}>
+          <div style={{ display: "flex", gap: 14, fontSize: 22, color: "#71717a" }}>
             Django · Next.js · Flutter · RAG · Computer vision
           </div>
         </div>
@@ -46,9 +46,9 @@ export default async function OpengraphImage() {
               top: 40,
               width: 304,
               height: 462,
-              border: "1px solid #2e2e33",
+              border: "1px solid #e4e4e7",
               borderRadius: 12,
-              background: "#111113",
+              background: "#f4f4f5",
             }}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -61,7 +61,7 @@ export default async function OpengraphImage() {
               objectFit: "cover",
               objectPosition: "50% 30%",
               borderRadius: 12,
-              border: "1px solid #3a3a40",
+              border: "1px solid #d4d4d8",
               filter: "grayscale(100%)",
             }}
           />

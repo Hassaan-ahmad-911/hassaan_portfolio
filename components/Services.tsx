@@ -15,7 +15,7 @@ export function Services({ standalone = false }: { standalone?: boolean }) {
       id="services"
       aria-labelledby={standalone ? undefined : "services-h"}
       aria-label={standalone ? "Services" : undefined}
-      className={cn(!standalone && "border-t border-line")}
+      className={cn(!standalone && "border-t border-line bg-ink-2")}
     >
       <div
         className={cn(
@@ -37,12 +37,12 @@ export function Services({ standalone = false }: { standalone?: boolean }) {
                 as="li"
                 key={s.title}
                 delay={i * 0.06}
-                className="group relative isolate flex flex-wrap items-start gap-x-10 gap-y-4 overflow-hidden border-b border-line-2 px-2 py-7 before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-[#121214] before:transition-transform before:duration-500 before:ease-out-expo hover:before:origin-top hover:before:scale-y-100 sm:px-6"
+                className="group relative isolate flex flex-wrap items-start gap-x-10 gap-y-4 overflow-hidden border-b border-line-2 px-2 py-7 before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-surface-3 before:transition-transform before:duration-500 before:ease-out-expo hover:before:origin-top hover:before:scale-y-100 sm:px-6"
               >
-                <span className="w-10 pt-3 font-mono text-xs text-subtle transition-colors group-hover:text-white">
+                <span className="w-10 pt-3 font-mono text-xs text-subtle transition-colors group-hover:text-strong">
                   0{i + 1}
                 </span>
-                <Icon size={28} className="mt-2 text-muted transition-colors group-hover:text-white" />
+                <Icon size={28} className="mt-2 text-muted transition-colors group-hover:text-strong" />
                 <div className="min-w-0 flex-[999_1_340px]">
                   <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium tracking-[-0.02em] transition-[translate] duration-500 ease-out-expo group-hover:translate-x-3">
                     {standalone ? (
@@ -68,7 +68,7 @@ export function Services({ standalone = false }: { standalone?: boolean }) {
                 <ArrowRight
                   size={28}
                   strokeWidth={1.5}
-                  className="mt-2 hidden text-dim transition duration-500 ease-out-expo group-hover:-rotate-45 group-hover:text-white sm:block"
+                  className="mt-2 hidden text-dim transition duration-500 ease-out-expo group-hover:-rotate-45 group-hover:text-strong sm:block"
                 />
               </Reveal>
             );

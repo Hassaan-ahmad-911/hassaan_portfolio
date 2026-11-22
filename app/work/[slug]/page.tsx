@@ -76,7 +76,7 @@ function Cover({ project }: { project: Project }) {
           </div>
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-14 top-0 z-[2] flex items-end rounded-xl border border-line-2 bg-[#151517] px-4 pb-1.5 font-mono text-[11px] text-subtle transition-[translate] duration-700 ease-out-expo group-hover:translate-y-[26px]"
+            className="absolute inset-x-0 bottom-14 top-0 z-[2] flex items-end rounded-xl border border-line-2 bg-surface-3 px-4 pb-1.5 font-mono text-[11px] text-subtle transition-[translate] duration-700 ease-out-expo group-hover:translate-y-[26px]"
           >
             L2 · LOGIC — {project.stackNotes.logic}
           </div>
@@ -237,7 +237,7 @@ export default async function ProjectPage({ params }: Params) {
               key={layer.label}
               delay={i * 0.1}
               className={cn(
-                "group flex flex-col gap-[18px] rounded-[14px] border p-7 transition-[translate,border-color,background-color] duration-500 ease-out-expo hover:-translate-y-2 hover:border-dim hover:bg-[#141416]",
+                "group flex flex-col gap-[18px] rounded-[14px] border p-7 transition-[translate,border-color,background-color] duration-500 ease-out-expo shadow-(--shadow-card) hover:-translate-y-2 hover:border-dim hover:bg-surface-3",
                 i === 0 ? "border-line-3 bg-surface-2" : "border-line-2 bg-surface",
               )}
             >
@@ -276,7 +276,7 @@ export default async function ProjectPage({ params }: Params) {
         <Reveal>
           <Link
             href={`/work/${next.slug}`}
-            className="group relative isolate flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl border border-line-2 bg-surface p-7 transition-colors duration-500 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-fg before:transition-transform before:duration-700 before:ease-out-expo hover:border-fg hover:before:translate-y-0 sm:p-10"
+            className="group relative isolate flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl border border-line-2 bg-surface p-7 shadow-(--shadow-card) transition-colors duration-500 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-fg before:transition-transform before:duration-700 before:ease-out-expo hover:border-fg hover:before:translate-y-0 sm:p-10"
           >
             <span className="flex flex-col gap-2.5">
               <span className="eyebrow transition-colors duration-500 group-hover:text-ink">Next case study</span>

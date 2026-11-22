@@ -41,9 +41,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
-  // color-scheme is set as "dark only" in <head> below (Next's option doesn't support it).
+  // Matches the page background; the theme toggle keeps it in sync after a manual switch.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+  ],
 };
+
+/**
+ * Runs before first paint: picks the saved theme, else the OS preference, else light,
+ * so the page never flashes the wrong colours. Also marks that JS is running.
+ */
+const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.classList.add("js")})()`;
 
 function PersonJsonLd() {
   const sameAs = [contact.github, contact.linkedin, contact.upwork].filter(Boolean);
@@ -80,11 +89,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* "dark only": the site is already dark, so phone browsers' forced dark modes
-            (e.g. Samsung Internet) shouldn't recolour its white buttons and cards. */}
-        <meta name="color-scheme" content="dark only" />
-        {/* Lets CSS hide scroll-reveal content only when JS can reveal it again. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* The site supports both schemes itself; CSS sets "light only" / "dark only" on <html>
+            so phone browsers' forced dark modes don't recolour it. */}
+        <meta name="color-scheme" content="light dark" />
+        {/* Theme before first paint + the "js" class that lets CSS hide scroll-reveal content. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a

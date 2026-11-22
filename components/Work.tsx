@@ -46,7 +46,7 @@ export function Work({ standalone = false }: { standalone?: boolean }) {
       id="work"
       aria-labelledby={standalone ? undefined : "work-h"}
       aria-label={standalone ? "Projects" : undefined}
-      className={cn(!standalone && "border-t border-line bg-ink-2")}
+      className={cn(!standalone && "border-t border-line")}
     >
       <div
         className={cn(

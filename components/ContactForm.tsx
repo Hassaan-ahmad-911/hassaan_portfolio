@@ -13,7 +13,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 const inputClass =
-  "w-full rounded-[10px] border bg-raised px-3.5 text-base text-fg placeholder:text-subtle transition-colors duration-200 hover:border-dim focus-visible:border-fg";
+  "w-full rounded-[10px] border bg-raised px-3.5 text-base text-fg placeholder:text-subtle transition-colors duration-200 hover:border-dim focus-visible:border-fg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-fg/10";
 
 function validate(data: FormData): Errors {
   const errors: Errors = {};
@@ -91,7 +91,7 @@ export function ContactForm() {
   const border = (key: keyof Errors) => (errors[key] ? "border-fg" : "border-line-4");
 
   return (
-    <div className="relative min-w-0 flex-[999_1_520px] rounded-2xl border border-line-2 bg-surface p-5 sm:p-8">
+    <div className="relative min-w-0 flex-[999_1_520px] rounded-2xl border border-line-2 bg-surface p-5 shadow-(--shadow-card) sm:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {status === "sent" ? (
           <m.div

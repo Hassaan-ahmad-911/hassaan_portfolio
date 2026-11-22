@@ -1,11 +1,12 @@
 "use client";
 
-import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, profile } from "@/data/portfolio";
 import { cn, easeOutExpo } from "@/lib/site";
+import { ThemeToggle } from "./ThemeToggle";
 import { Close, Menu } from "./ui/Icons";
 import { MagneticButton } from "./ui/MagneticButton";
 import { PulseDot } from "./ui/Primitives";
@@ -20,8 +21,12 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+  // The bottom border only appears once the page has scrolled (React skips same-value updates).
+  const [scrolled, setScrolled] = useState(false);
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
+  useEffect(() => setScrolled(window.scrollY > 8), []);
 
   // Close the menu whenever the page changes.
   useEffect(() => setOpen(false), [pathname]);
@@ -45,7 +50,12 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-ink/80 backdrop-blur-md transition-colors duration-300",
+        scrolled || open ? "border-line" : "border-transparent",
+      )}
+    >
       <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-8">
         <Link href="/" className="flex min-h-11 items-center gap-3">
           <span
@@ -89,6 +99,7 @@ export function Header() {
           <MagneticButton href="/contact" className="hidden min-h-11 px-[18px] text-sm sm:inline-flex">
             Let&apos;s talk
           </MagneticButton>
+          <ThemeToggle />
           <button
             ref={toggleRef}
             type="button"

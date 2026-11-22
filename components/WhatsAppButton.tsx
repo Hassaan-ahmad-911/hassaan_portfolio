@@ -16,7 +16,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat on WhatsApp: ${contact.whatsapp} (opens in a new tab)`}
-      className="intro-fade group fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-fg text-ink shadow-[0_10px_30px_rgba(0,0,0,0.55)] transition-[scale] duration-300 ease-out-expo hover:scale-110 sm:bottom-6 sm:right-6"
+      className="intro-fade group fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-fg text-ink shadow-(--shadow-float) ring-1 ring-ink/25 transition-[scale] duration-300 ease-out-expo hover:scale-110 sm:bottom-6 sm:right-6"
       style={{ animationDelay: "1.6s" }}
     >
       {/* Pulsing ring */}

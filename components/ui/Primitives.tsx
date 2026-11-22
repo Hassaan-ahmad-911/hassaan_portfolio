@@ -10,7 +10,7 @@ export function PulseDot({ className }: { className?: string }) {
       className={cn(
         // Positioned so the ring can sit on top; callers may pass their own `absolute` placement.
         !className?.includes("absolute") && "relative",
-        "inline-block size-2 shrink-0 rounded-full bg-white after:absolute after:inset-0 after:animate-pulse-ring after:rounded-full after:bg-white",
+        "inline-block size-2 shrink-0 rounded-full bg-strong after:absolute after:inset-0 after:animate-pulse-ring after:rounded-full after:bg-strong",
         className,
       )}
     />
@@ -21,7 +21,7 @@ export function Chip({ children, className }: { children: ReactNode; className?:
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full border border-line-3 bg-surface-2 px-3 py-1.5 font-mono text-xs text-fg-2 transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-dim hover:text-white",
+        "inline-flex items-center whitespace-nowrap rounded-full border border-line bg-surface-2 px-3 py-1.5 font-mono text-xs text-fg-2 transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-dim hover:text-strong",
         className,
       )}
     >
@@ -79,7 +79,7 @@ export function SectionHeading({
 /** Minimal browser chrome around a website screenshot. */
 export function BrowserBar({ url }: { url: string }) {
   return (
-    <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-line-2 bg-[#141416] px-3.5 py-2.5">
+    <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-line-2 bg-sunken px-3.5 py-2.5">
       <span className="size-2.5 rounded-full bg-line-4" />
       <span className="size-2.5 rounded-full bg-line-4" />
       <span className="size-2.5 rounded-full bg-line-4" />

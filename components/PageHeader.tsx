@@ -52,7 +52,7 @@ export function PageHeader({ page, children }: { page: PageKey; children?: React
             {words.map(({ w, serif }, i) => (
               <span key={i} className="block overflow-hidden pb-[0.1em]">
                 <span
-                  className={cn("intro-rise", serif && "serif-italic text-white")}
+                  className={cn("intro-rise", serif && "serif-italic text-strong")}
                   style={{ animationDelay: `${0.1 + i * 0.06}s` }}
                 >
                   {w}

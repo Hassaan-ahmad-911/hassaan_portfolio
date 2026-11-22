@@ -13,7 +13,7 @@ import { Chip, StatusBadge } from "./ui/Primitives";
 function PhoneTrio({ project }: { project: Project }) {
   const shots = project.gallery.length ? project.gallery.slice(0, 3) : [project.cover];
   return (
-    <div className="flex h-full items-center justify-center gap-4 bg-[#121214]">
+    <div className="flex h-full items-center justify-center gap-4 bg-sunken">
       {shots.map((shot, i) => {
         const middle = shots.length === 3 && i === 1;
         return (
@@ -75,26 +75,26 @@ export function ProjectCard({ project }: { project: Project }) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      className="group relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-[translate,border-color] duration-500 ease-out-expo focus-within:-translate-y-1.5 focus-within:border-line-4 hover:-translate-y-1.5 hover:border-line-4 sm:p-5"
+      className="group relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl border border-line-2 bg-surface p-4 shadow-(--shadow-card) transition-[translate,border-color,box-shadow] duration-500 ease-out-expo focus-within:-translate-y-1.5 focus-within:border-line-4 focus-within:shadow-(--shadow-card-hover) hover:-translate-y-1.5 hover:border-line-4 hover:shadow-(--shadow-card-hover) sm:p-5"
     >
       {/* Spotlight (moved with transform only) */}
       <m.span
         aria-hidden="true"
         style={{ x, y }}
-        className="pointer-events-none absolute left-0 top-0 size-[400px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.07),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute left-0 top-0 size-[400px] rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
 
       {/* Exploded stack — fixed height so every card matches */}
       <div className="relative h-[244px] shrink-0">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-[1] flex h-[200px] items-end rounded-[10px] border border-line-2 bg-surface-2 px-3.5 pb-1 font-mono text-[10.5px] text-subtle transition-[translate] duration-700 ease-out-expo group-focus-within:translate-y-10 group-hover:translate-y-10"
+          className="absolute inset-x-0 top-0 z-[1] flex h-[200px] items-end rounded-[10px] border border-line-2 bg-plate px-3.5 pb-1 font-mono text-[10.5px] text-subtle transition-[translate] duration-700 ease-out-expo group-focus-within:translate-y-10 group-hover:translate-y-10"
         >
           L3 · {isPhone ? "AI" : "DATA"} — {project.stackNotes.data}
         </div>
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-[2] flex h-[200px] items-end rounded-[10px] border border-line-2 bg-[#151517] px-3.5 pb-1 font-mono text-[10.5px] text-subtle transition-[translate] duration-700 ease-out-expo group-focus-within:translate-y-5 group-hover:translate-y-5"
+          className="absolute inset-x-0 top-0 z-[2] flex h-[200px] items-end rounded-[10px] border border-line-2 bg-surface-3 px-3.5 pb-1 font-mono text-[10.5px] text-subtle transition-[translate] duration-700 ease-out-expo group-focus-within:translate-y-5 group-hover:translate-y-5"
         >
           L2 · LOGIC — {project.stackNotes.logic}
         </div>
@@ -113,7 +113,7 @@ export function ProjectCard({ project }: { project: Project }) {
             )}
           </div>
           {/* Entrance curtain */}
-          <span aria-hidden="true" className="card-curtain absolute inset-0 z-[4] bg-[#1a1a1d]" />
+          <span aria-hidden="true" className="card-curtain absolute inset-0 z-[4] bg-line" />
           <span
             aria-hidden="true"
             className="absolute bottom-3 right-3 z-10 inline-flex translate-y-[170%] items-center gap-2 rounded-full bg-fg/95 px-3.5 py-2 text-[13px] font-medium text-ink transition-[translate] duration-500 ease-out-expo group-focus-within:translate-y-0 group-hover:translate-y-0"
@@ -164,7 +164,7 @@ export function ProjectCard({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/l inline-flex min-h-11 items-center gap-1.5 text-sm text-fg-2 hover:text-white"
+              className="group/l inline-flex min-h-11 items-center gap-1.5 text-sm text-fg-2 hover:text-strong"
             >
               Visit live
               <ArrowUpRight

@@ -32,12 +32,27 @@ type Particle = {
   dur: number; // seconds
   size: number;
   shade: number; // 0..SHADES-1
+  lum: number; // source pixel brightness 0..1
+  jit: number; // random size jitter
   alpha: number; // animated 0..1
   base: number; // static opacity (soft fade at the bottom edge)
 };
 
 const SHADES = 14;
 const REPEL_RADIUS = 90;
+
+/**
+ * Dot colours by source brightness. Dark theme: light dots on black (bright = bright).
+ * Light theme: a printed halftone — dark pixels give dark dots, highlights fade to the paper.
+ */
+function palette(light: boolean) {
+  return Array.from({ length: SHADES }, (_, i) => {
+    const k = Math.pow(i / (SHADES - 1), 1.1);
+    const v = Math.round(light ? 16 + k * 184 : 48 + k * 207); // light 16..200, dark 48..255
+    return `rgb(${v},${v},${Math.min(255, v + 2)})`;
+  });
+}
+const isLight = () => document.documentElement.getAttribute("data-theme") !== "dark";
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -81,10 +96,11 @@ export function ParticlePortrait() {
     let hostY = 0;
     const zone = { x0: 0, y0: 0, x1: 0, y1: 0 }; // portrait box + repel radius, canvas space
     const mouse = { x: -9999, y: -9999, active: false };
-    const shadeColors = Array.from({ length: SHADES }, (_, i) => {
-      const v = Math.round(48 + Math.pow(i / (SHADES - 1), 1.1) * 207); // 48..255 — keeps facial contrast
-      return `rgb(${v},${v},${Math.min(255, v + 2)})`;
-    });
+    let light = isLight();
+    let shadeColors = palette(light);
+    let gap = 3;
+    // Halftone: the "ink" areas get the bigger dots — bright areas on black, dark areas on white.
+    const sizeFor = (lum: number, jit: number) => gap * (0.42 + (light ? 1 - lum : lum) * 0.5 + jit);
 
     /** Sample the cut-out photo into particle targets, laid over the target box. */
     function build(fromCurrent: boolean) {
@@ -109,7 +125,7 @@ export function ParticlePortrait() {
       zone.x1 = bx + box.width + REPEL_RADIUS;
       zone.y1 = by + box.height + REPEL_RADIUS;
       const want = width < 768 ? 6000 : 14000;
-      const gap = Math.max(2.4, Math.sqrt((box.width * box.height * 0.55) / want));
+      gap = Math.max(2.4, Math.sqrt((box.width * box.height * 0.55) / want));
       const cols = Math.max(1, Math.floor(box.width / gap));
       const rows = Math.max(1, Math.floor(box.height / gap));
 
@@ -144,6 +160,7 @@ export function ParticlePortrait() {
           const mx = (sx + tx) / 2;
           const my = (sy + ty) / 2;
           const bend = (Math.random() - 0.5) * 0.6;
+          const jit = Math.random() * 0.12;
           next.push({
             x: sx,
             y: sy,
@@ -157,9 +174,10 @@ export function ParticlePortrait() {
             ty,
             delay: Math.random() * (fromCurrent ? 0.35 : 0.9),
             dur: (fromCurrent ? 0.9 : 1.5) + Math.random() * 0.8,
-            // Halftone: brighter areas get bigger dots, which keeps the face readable.
-            size: gap * (0.42 + lum * 0.5 + Math.random() * 0.12),
+            size: sizeFor(lum, jit),
             shade: Math.min(SHADES - 1, Math.floor(lum * SHADES)),
+            lum,
+            jit,
             alpha: prev ? prev.alpha : 0,
             base: fade,
           });
@@ -186,7 +204,7 @@ export function ParticlePortrait() {
       ctx!.globalAlpha = 1;
       // Cursor ring while it's repelling dots.
       if (mouse.active && phase === "settled") {
-        ctx!.strokeStyle = "rgba(237,237,239,0.55)";
+        ctx!.strokeStyle = light ? "rgba(15,15,16,0.3)" : "rgba(237,237,239,0.55)";
         ctx!.lineWidth = 1;
         ctx!.beginPath();
         ctx!.arc(mouse.x, mouse.y, REPEL_RADIUS * 0.55, 0, Math.PI * 2);
@@ -373,6 +391,16 @@ export function ParticlePortrait() {
       })
       .catch(() => setRevealed(true)); // couldn't load the cut-out → just show the photo
 
+    // Theme toggle: recolour and resize the dots in place.
+    const themeObserver = new MutationObserver(() => {
+      if (isLight() === light) return;
+      light = !light;
+      shadeColors = palette(light);
+      for (const p of particles) p.size = sizeFor(p.lum, p.jit);
+      if (!running) draw();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
@@ -381,6 +409,7 @@ export function ParticlePortrait() {
       window.clearTimeout(scrollTimer);
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
+      themeObserver.disconnect();
       ro.disconnect();
       window.clearTimeout(resizeTimer);
       window.removeEventListener("pointermove", onPointerMove);
@@ -399,12 +428,17 @@ export function ParticlePortrait() {
 
       {/* Target box: the particles settle here; the real photo fades in on Reveal. */}
       <div ref={targetRef} className="relative aspect-[4/5] w-full">
+        {/* Light grey arch with a hairline ring, so the portrait stands out on white (light theme only) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-[5%] bottom-0 top-[8%] rounded-t-full border border-line-3 bg-linear-to-b from-fg/[0.035] to-transparent [mask-image:linear-gradient(to_bottom,#000_55%,transparent_92%)] dark:hidden"
+        />
         {/* eslint-disable-next-line @next/next/no-img-element -- transparent WebP, sized by the box */}
         <img
           src={profile.photo.cutout}
           alt={profile.photo.alt}
           data-hidden={!revealed}
-          className="portrait-photo absolute inset-0 size-full object-cover object-[53%_100%] grayscale-[0.15] [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]"
+          className="portrait-photo absolute inset-0 size-full object-cover object-[53%_100%] [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]"
           decoding="async"
         />
       </div>

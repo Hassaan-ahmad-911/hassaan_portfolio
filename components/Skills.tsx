@@ -50,13 +50,13 @@ export function Skills({ standalone = false }: { standalone?: boolean }) {
                 key={s.group}
                 delay={i * 0.06}
                 className={cn(
-                  "group flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[10px] border p-5 transition-[translate,border-color,background-color] duration-500 ease-out-expo hover:translate-x-3.5 hover:border-dim hover:bg-[#151517] sm:px-[26px] sm:py-[22px]",
+                  "group flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[10px] border p-5 shadow-(--shadow-card) transition-[translate,border-color,background-color] duration-500 ease-out-expo hover:translate-x-3.5 hover:border-dim hover:bg-surface-3 sm:px-[26px] sm:py-[22px]",
                   i === 0 ? "border-line-3 bg-surface-2" : "border-line-2 bg-surface",
-                  i === skills.length - 1 && "border-dashed bg-transparent",
+                  i === skills.length - 1 && "border-dashed bg-transparent shadow-none",
                   indent[i],
                 )}
               >
-                <span className="w-11 font-mono text-xs text-subtle transition-colors group-hover:text-white">{s.layer}</span>
+                <span className="w-11 font-mono text-xs text-subtle transition-colors group-hover:text-strong">{s.layer}</span>
                 <h3 className="w-36 text-xl font-medium">{s.group}</h3>
                 <ul className="flex flex-[1_1_360px] flex-wrap gap-2" aria-label={`${s.group} skills`}>
                   {s.items.map((item) => (
@@ -73,7 +73,7 @@ export function Skills({ standalone = false }: { standalone?: boolean }) {
                     : used.map((p, j) => (
                         <span key={p.slug}>
                           {j > 0 && " · "}
-                          <Link href={`/work/${p.slug}`} className="text-muted underline-offset-4 hover:text-white hover:underline">
+                          <Link href={`/work/${p.slug}`} className="text-muted underline-offset-4 hover:text-strong hover:underline">
                             {p.name}
                           </Link>
                         </span>

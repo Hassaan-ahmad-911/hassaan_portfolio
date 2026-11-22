@@ -138,7 +138,7 @@ public/                 me.jpg, projects/*.jpg
 
 ## Design notes
 
-- **Palette:** near-black `#0A0A0B` → charcoal greys → white. No accent colour; white is the highlight. All text colours pass WCAG AA on every background.
+- **Palette:** light by default — white `#FFFFFF` pages with `#F7F7F8` alternate sections, near-black `#0F0F10` text and buttons, soft-shadowed white cards and a dark footer. A header toggle switches to the original dark palette (saved in localStorage; first visit follows the OS setting). All colours are role tokens in `app/globals.css` (`ink` = background, `fg` = text, `line` = borders), so components never hard-code colours. No accent colour. All text passes WCAG AA in both themes.
 - **Type:** Geist (headings/body), Geist Mono (labels, "drawing notes"), Instrument Serif italic (one emphasised phrase per heading).
 - **Motion:** expo-out easing, transform/opacity only. Entrance and scroll reveals are CSS (they paint immediately and cost no JavaScript); Framer Motion handles the interactive parts — magnetic buttons, card spotlight, project filter layout animation, scroll progress, timeline line, mobile menu and form states — and is lazy-loaded.
 - **Reduced motion:** with the OS setting on, everything appears in its final state without movement.
