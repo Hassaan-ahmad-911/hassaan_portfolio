@@ -313,6 +313,52 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "halden",
+    name: "HALDEN",
+    kind: "Footwear store",
+    status: "live",
+    categories: ["web"],
+    summary:
+      "Store for numbered, resoleable leather sneakers, runners and boots: a colorway-switching hero, spec callouts, product drops and a shoe finder.",
+    tagline: "A footwear store for resoleable leather shoes — switch colorways, check the specs, find your fit.",
+    problem: {
+      heading: "Shoes built to last need a store that shows why.",
+      body: "HALDEN sells numbered, resoleable leather sneakers, runners and boots. The site puts the product first: the hero switches between Court 01's colorways and calls out the details that matter — weight, heel-to-toe drop, and resoling for life — while shoppers can browse by category, preview the next drop and use the shoe finder to find their fit.",
+    },
+    layers: [
+      {
+        label: "Interface",
+        items: [
+          "Hero with a colorway switcher for Court 01",
+          "Spec callouts: weight, heel-to-toe drop, resoleable",
+          "Categories: running, lifestyle, training, boots, sandals and sale",
+          "Shoe Finder to find your fit",
+        ],
+      },
+      {
+        label: "Shop",
+        // TODO: add the cart / checkout details you built
+        items: ["Shop Court 01 and preview the Field Boot drop", "Search, wishlist, account and bag in the header"],
+      },
+      {
+        label: "Build",
+        items: ["Next.js", "Deployed on Vercel"],
+      },
+    ],
+    stackNotes: { logic: "Colorway switcher · shoe finder", data: "Product drops · categories" },
+    tags: ["Next.js"], // TODO: add the rest of the tech you used
+    stack: ["Next.js", "Vercel"], // TODO: add the rest of the tech you used
+    role: "Design & full build", // TODO: change if your role was different
+    cover: {
+      src: "/projects/halden.jpg",
+      alt: "HALDEN homepage with the headline Walk the long way, an oxblood and white leather sneaker, and four colorway thumbnails",
+    },
+    gallery: [],
+    galleryStyle: "browser",
+    liveUrl: "https://halden-tan.vercel.app/",
+    links: [],
+  },
+  {
     slug: "kammer",
     name: "KAMMER",
     kind: "E-commerce",
