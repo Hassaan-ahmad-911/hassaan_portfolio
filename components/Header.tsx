@@ -76,7 +76,7 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative py-3 text-sm transition-colors hover:text-fg after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:bg-fg after:transition-transform after:duration-500 after:ease-out-expo",
+                    "relative py-3 text-sm transition-colors hover:text-fg after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:bg-accent after:transition-transform after:duration-500 after:ease-out-expo",
                     active
                       ? "text-fg after:scale-x-100"
                       : "text-muted after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100",
@@ -116,7 +116,7 @@ export function Header() {
 
       <m.span
         aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-px origin-left bg-fg"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
         style={{ scaleX: progress }}
       />
 
@@ -151,7 +151,7 @@ export function Header() {
                       )}
                     >
                       <span className="flex items-center gap-3">
-                        {active && <span aria-hidden="true" className="size-2 rounded-full bg-fg" />}
+                        {active && <span aria-hidden="true" className="size-2 rounded-full bg-accent" />}
                         {item.label}
                       </span>
                       <span className="font-mono text-xs text-subtle">0{i + 1}</span>

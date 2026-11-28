@@ -10,7 +10,7 @@ const base =
   "group relative isolate inline-flex min-h-[52px] items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[15px] font-medium transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:transition-transform before:duration-500 before:ease-out-expo";
 
 const variants: Record<Variant, string> = {
-  solid: "bg-fg text-ink before:scale-0 before:bg-btn-hover hover:before:scale-105",
+  solid: "bg-accent text-on-accent shadow-(--shadow-accent) before:scale-0 before:bg-accent-hover hover:before:scale-105",
   ghost:
     "border border-line-4 text-fg before:translate-y-full before:bg-ghost-hover hover:border-dim hover:text-ghost-hover-fg hover:before:translate-y-0 dark:hover:border-fg",
 };

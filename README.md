@@ -3,7 +3,7 @@
 Personal portfolio for a full stack developer (Django · Next.js · Flutter · AI).
 Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and **Framer Motion**.
 
-- Monochrome "cross-section" design: every project is shown as a stack of layers (interface → logic → data)
+- Clean light design with an indigo accent; "cross-section" project cards: every project is shown as a stack of layers (interface → logic → data)
 - Load-in sequence, scroll reveals, magnetic buttons, cursor spotlight on cards, animated project filter
 - Respects `prefers-reduced-motion`, keyboard accessible, WCAG AA contrast
 - SEO: metadata, generated Open Graph image, Person JSON-LD, sitemap and robots.txt
@@ -138,7 +138,7 @@ public/                 me.jpg, projects/*.jpg
 
 ## Design notes
 
-- **Palette:** light by default — white `#FFFFFF` pages with `#F7F7F8` alternate sections, near-black `#0F0F10` text and buttons, soft-shadowed white cards and a dark footer. A header toggle switches to the original dark palette (saved in localStorage; first visit follows the OS setting). All colours are role tokens in `app/globals.css` (`ink` = background, `fg` = text, `line` = borders), so components never hard-code colours. No accent colour. All text passes WCAG AA in both themes.
+- **Palette:** dark by default — near-black `#0A0A0B` pages with one indigo accent (`#818CF8` on dark, `#4F46E5` on light) for primary buttons, highlights and soft glows. A header toggle switches to the light theme (white `#FFFFFF` with `#F7F7F8` alternate sections); the choice is saved in localStorage. The Mobile apps section is a deep indigo band and the footer is dark in both themes. All colours are role tokens in `app/globals.css` (`ink` = background, `fg` = text, `accent` = indigo), so components never hard-code colours. All text passes WCAG AA in both themes.
 - **Type:** Geist (headings/body), Geist Mono (labels, "drawing notes"), Instrument Serif italic (one emphasised phrase per heading).
 - **Motion:** expo-out easing, transform/opacity only. Entrance and scroll reveals are CSS (they paint immediately and cost no JavaScript); Framer Motion handles the interactive parts — magnetic buttons, card spotlight, project filter layout animation, scroll progress, timeline line, mobile menu and form states — and is lazy-loaded.
 - **Reduced motion:** with the OS setting on, everything appears in its final state without movement.

@@ -25,7 +25,7 @@ export function Skills({ standalone = false }: { standalone?: boolean }) {
         {!standalone && (
           <Reveal>
             <SectionHeading
-              index="03"
+              index="04"
               label="Skills"
               id="skills-h"
               lead="The stack,"

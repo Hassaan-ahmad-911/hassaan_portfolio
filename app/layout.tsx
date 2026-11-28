@@ -41,18 +41,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Matches the page background; the theme toggle keeps it in sync after a manual switch.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
-  ],
+  // Matches the default (dark) page background; the theme toggle updates it on a switch.
+  themeColor: "#0a0a0b",
 };
 
 /**
- * Runs before first paint: picks the saved theme, else the OS preference, else light,
- * so the page never flashes the wrong colours. Also marks that JS is running.
+ * Runs before first paint: dark is the default; a saved choice from the header toggle
+ * wins, so the page never flashes the wrong colours. Also marks that JS is running.
  */
-const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.classList.add("js")})()`;
+const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="dark";d.setAttribute("data-theme",t);d.classList.add("js")})()`;
 
 function PersonJsonLd() {
   const sameAs = [contact.github, contact.linkedin, contact.upwork].filter(Boolean);
@@ -84,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-theme="dark"
       data-scroll-behavior="smooth"
       className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning

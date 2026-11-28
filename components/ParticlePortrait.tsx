@@ -42,14 +42,20 @@ const SHADES = 14;
 const REPEL_RADIUS = 90;
 
 /**
- * Dot colours by source brightness. Dark theme: light dots on black (bright = bright).
- * Light theme: a printed halftone — dark pixels give dark dots, highlights fade to the paper.
+ * Dot colours by source brightness. Dark theme: indigo-white dots on black (bright = bright).
+ * Light theme: an indigo halftone — dark pixels give deep indigo dots, highlights fade to the paper.
  */
 function palette(light: boolean) {
   return Array.from({ length: SHADES }, (_, i) => {
     const k = Math.pow(i / (SHADES - 1), 1.1);
-    const v = Math.round(light ? 16 + k * 184 : 48 + k * 207); // light 16..200, dark 48..255
-    return `rgb(${v},${v},${Math.min(255, v + 2)})`;
+    if (light) {
+      // Indigo duotone: deep indigo #1e1b4b in the shadows → pale #c7d2fe in the highlights
+      const mix = (from: number, to: number) => Math.round(from + (to - from) * k);
+      return `rgb(${mix(30, 199)},${mix(27, 210)},${mix(75, 254)})`;
+    }
+    // Dark theme: indigo-tinted dots on black — deep indigo in the shadows → near-white highlights
+    const mix = (from: number, to: number) => Math.round(from + (to - from) * k);
+    return `rgb(${mix(46, 238)},${mix(42, 240)},${mix(102, 255)})`;
   });
 }
 const isLight = () => document.documentElement.getAttribute("data-theme") !== "dark";
@@ -204,7 +210,7 @@ export function ParticlePortrait() {
       ctx!.globalAlpha = 1;
       // Cursor ring while it's repelling dots.
       if (mouse.active && phase === "settled") {
-        ctx!.strokeStyle = light ? "rgba(15,15,16,0.3)" : "rgba(237,237,239,0.55)";
+        ctx!.strokeStyle = light ? "rgba(79,70,229,0.35)" : "rgba(237,237,239,0.55)";
         ctx!.lineWidth = 1;
         ctx!.beginPath();
         ctx!.arc(mouse.x, mouse.y, REPEL_RADIUS * 0.55, 0, Math.PI * 2);
@@ -431,7 +437,7 @@ export function ParticlePortrait() {
         {/* Light grey arch with a hairline ring, so the portrait stands out on white (light theme only) */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-[5%] bottom-0 top-[8%] rounded-t-full border border-line-3 bg-linear-to-b from-fg/[0.035] to-transparent [mask-image:linear-gradient(to_bottom,#000_55%,transparent_92%)] dark:hidden"
+          className="absolute inset-x-[5%] bottom-0 top-[8%] rounded-t-full border border-accent/20 bg-linear-to-b from-accent/[0.06] to-transparent [mask-image:linear-gradient(to_bottom,#000_55%,transparent_92%)] dark:hidden"
         />
         {/* eslint-disable-next-line @next/next/no-img-element -- transparent WebP, sized by the box */}
         <img

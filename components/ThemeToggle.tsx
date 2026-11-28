@@ -14,7 +14,7 @@ function apply(theme: Theme) {
 
 /**
  * Light / dark switch. The theme itself is set before first paint by the script in
- * app/layout.tsx (saved choice → OS preference → light); this only flips and saves it.
+ * app/layout.tsx (saved choice, otherwise dark); this only flips and saves it.
  * The icon is chosen by CSS, so server and client render the same markup.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
@@ -23,12 +23,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     setDark(current === "dark");
-    // Only pin the address-bar colour once the user has chosen; otherwise the media queries handle it.
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem("theme");
-    } catch {}
-    if (saved) apply(current);
+    apply(current); // keep the address-bar colour in step with the theme in use
   }, []);
 
   function toggle() {

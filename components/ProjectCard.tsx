@@ -75,7 +75,7 @@ export function ProjectCard({ project }: { project: Project }) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      className="group relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl border border-line-2 bg-surface p-4 shadow-(--shadow-card) transition-[translate,border-color,box-shadow] duration-500 ease-out-expo focus-within:-translate-y-1.5 focus-within:border-line-4 focus-within:shadow-(--shadow-card-hover) hover:-translate-y-1.5 hover:border-line-4 hover:shadow-(--shadow-card-hover) sm:p-5"
+      className="group relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl border border-line-2 bg-surface p-4 shadow-(--shadow-card) transition-[translate,border-color,box-shadow] duration-500 ease-out-expo focus-within:-translate-y-1.5 focus-within:border-accent/40 focus-within:shadow-(--shadow-card-hover) hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-(--shadow-card-hover) sm:p-5"
     >
       {/* Spotlight (moved with transform only) */}
       <m.span
@@ -100,7 +100,15 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
         <div className="absolute inset-x-0 top-0 z-[3] h-[200px] overflow-hidden rounded-[10px] border border-line-3 bg-raised transition-[translate] duration-700 ease-out-expo group-focus-within:-translate-y-1 group-hover:-translate-y-1">
           <div className="card-zoom absolute inset-0">
-            {isPhone ? (
+            {project.promo ? (
+              <Image
+                src={project.promo.src}
+                alt={project.promo.alt}
+                fill
+                sizes="(max-width: 768px) 92vw, 620px"
+                className="object-cover transition-[scale] duration-1000 ease-out-expo group-hover:scale-[1.07]"
+              />
+            ) : isPhone ? (
               <PhoneTrio project={project} />
             ) : (
               <Image
@@ -166,7 +174,7 @@ export function ProjectCard({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="group/l inline-flex min-h-11 items-center gap-1.5 text-sm text-fg-2 hover:text-strong"
             >
-              Visit live
+              {project.liveLabel ? "Google Play" : "Visit live"}
               <ArrowUpRight
                 size={15}
                 className="transition-[translate] duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5"

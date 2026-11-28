@@ -49,6 +49,12 @@ export type Project = {
   galleryStyle: "browser" | "phone";
   /** The primary "Visit" link. Leave href empty to hide the button. */
   liveUrl: string;
+  /** Optional label for that button, e.g. "Get it on Google Play" (default "Visit live"). */
+  liveLabel?: string;
+  /** Optional wide promo graphic (16:9). Shown instead of phone frames for apps. */
+  promo?: { src: string; alt: string };
+  /** Small platform label for apps, e.g. "Android · Google Play". */
+  platform?: string;
   /** Extra links (GitHub, demo video, APK…). Empty hrefs are hidden. */
   links: ProjectLink[];
 };
@@ -79,8 +85,6 @@ export const profile = {
     cutout: "/me-cutout.webp",
     alt: "Hassaan Ahmad in a black blazer and white shirt",
   },
-  /** Words on the scroll-driven train carts (spaces become a gap between carts). */
-  trainWords: "HASSAAN PORTFOLIO",
   bio: "I take products from database to the last pixel — Django backends, fast web frontends, Flutter apps, and AI features like RAG chatbots and computer vision.",
   aboutHeading: { lead: "I care about the layer you see", emphasis: "and", tail: "the ones you don't." },
   replyTime: "Usually replies within a day",
@@ -211,6 +215,104 @@ export const ticker = [
 
 export const projects: Project[] = [
   {
+    slug: "hot-bun",
+    name: "HOT BUN",
+    kind: "Restaurant ordering",
+    status: "live",
+    categories: ["web"],
+    summary: "Pickup & delivery ordering, live order status, booth booking and a staff dashboard.",
+    tagline: "Direct ordering for a smash-burger joint — no third-party delivery app in the middle.",
+    problem: {
+      heading: "Delivery apps take a cut of every order, and the restaurant loses the customer.",
+      body: "HOT BUN lets a restaurant take orders and bookings on its own site: customers order for pickup or delivery, watch the order move through the kitchen, and book a booth — while staff see orders and bookings in one dashboard. The restaurant is fictional; payments run in test mode.",
+    },
+    layers: [
+      {
+        label: "Interface",
+        items: [
+          "Menu with categories, search and dietary filters",
+          "Pickup or delivery ordering with fees shown up front",
+          "Booth booking: date, party size and seating choice",
+          "Intro sequence and a bold, sticker-style visual system",
+        ],
+      },
+      {
+        label: "Logic",
+        items: [
+          "Order tracking: Received → On the grill → Ready",
+          "Test-mode card checkout with validation",
+          "Booking codes and a downloadable calendar invite",
+          "Schema-validated forms with Zod",
+        ],
+      },
+      {
+        label: "Data & admin",
+        items: [
+          "Staff dashboard: orders and revenue per hour",
+          "Tonight's bookings and the latest orders",
+          "One-click reset of the demo data",
+        ],
+      },
+    ],
+    stackNotes: { logic: "Cart · order status · bookings", data: "Browser storage · staff view" },
+    tags: ["Next.js", "TypeScript", "Zod"],
+    stack: ["Next.js App Router", "TypeScript", "Zustand", "Zod", "Vercel"],
+    role: "Design & full build",
+    cover: {
+      src: "/projects/hotbun.jpg",
+      alt: "HOT BUN homepage with the headline Smashed. Stacked. Sauced. next to a double cheeseburger",
+    },
+    gallery: [],
+    galleryStyle: "browser",
+    liveUrl: "https://hot-bun.vercel.app/",
+    links: [],
+  },
+  {
+    slug: "eclat",
+    name: "ÉCLAT",
+    kind: "Restaurant website",
+    status: "live",
+    categories: ["web"],
+    summary:
+      "Cinematic, fully animated website for a luxury restaurant: an interactive menu, smooth dish-to-modal transitions, an add-to-cart animation, and a complete cart and checkout flow.",
+    tagline: "A cinematic, fully animated website for a fine-dining restaurant — with ordering built in.",
+    problem: {
+      heading: "A fine-dining restaurant should feel as considered online as it does at the table.",
+      body: "ÉCLAT is a cinematic, fully animated website for a luxury restaurant. Guests browse an interactive menu where each dish opens into its own detail view with a smooth transition, add plates to the cart with a small animation, and go through a complete cart and checkout flow — all without leaving the page's mood.",
+    },
+    layers: [
+      {
+        label: "Interface",
+        items: [
+          "Cinematic, fully animated pages",
+          "Interactive menu",
+          "Smooth dish-to-modal transitions",
+          "Smooth scrolling",
+        ],
+      },
+      {
+        label: "Logic",
+        items: ["Add-to-cart animation", "Cart state with Zustand", "Complete cart and checkout flow"],
+      },
+      {
+        label: "Build",
+        items: ["React and TypeScript", "Tailwind CSS", "GSAP, Framer Motion and Lenis for motion", "Deployed on Vercel"],
+      },
+    ],
+    stackNotes: { logic: "GSAP · Framer Motion · Lenis", data: "Zustand cart · checkout flow" },
+    tags: ["React", "TypeScript", "GSAP"],
+    stack: ["React", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "Lenis", "Zustand"],
+    role: "Design & full build", // TODO: change if your role was different
+    cover: {
+      src: "/projects/eclat.jpg",
+      alt: "ÉCLAT homepage with the headline Taste the art of fine dining next to a large salad bowl and smaller dishes",
+    },
+    gallery: [],
+    galleryStyle: "browser",
+    liveUrl: "https://eclact.vercel.app/",
+    links: [],
+  },
+  {
     slug: "kammer",
     name: "KAMMER",
     kind: "E-commerce",
@@ -269,59 +371,6 @@ export const projects: Project[] = [
     links: [],
   },
   {
-    slug: "hot-bun",
-    name: "HOT BUN",
-    kind: "Restaurant ordering",
-    status: "live",
-    categories: ["web"],
-    summary: "Pickup & delivery ordering, live order status, booth booking and a staff dashboard.",
-    tagline: "Direct ordering for a smash-burger joint — no third-party delivery app in the middle.",
-    problem: {
-      heading: "Delivery apps take a cut of every order, and the restaurant loses the customer.",
-      body: "HOT BUN lets a restaurant take orders and bookings on its own site: customers order for pickup or delivery, watch the order move through the kitchen, and book a booth — while staff see orders and bookings in one dashboard. The restaurant is fictional; payments run in test mode.",
-    },
-    layers: [
-      {
-        label: "Interface",
-        items: [
-          "Menu with categories, search and dietary filters",
-          "Pickup or delivery ordering with fees shown up front",
-          "Booth booking: date, party size and seating choice",
-          "Intro sequence and a bold, sticker-style visual system",
-        ],
-      },
-      {
-        label: "Logic",
-        items: [
-          "Order tracking: Received → On the grill → Ready",
-          "Test-mode card checkout with validation",
-          "Booking codes and a downloadable calendar invite",
-          "Schema-validated forms with Zod",
-        ],
-      },
-      {
-        label: "Data & admin",
-        items: [
-          "Staff dashboard: orders and revenue per hour",
-          "Tonight's bookings and the latest orders",
-          "One-click reset of the demo data",
-        ],
-      },
-    ],
-    stackNotes: { logic: "Cart · order status · bookings", data: "Browser storage · staff view" },
-    tags: ["Next.js", "TypeScript", "Zod"],
-    stack: ["Next.js App Router", "TypeScript", "Zustand", "Zod", "Vercel"],
-    role: "Design & full build",
-    cover: {
-      src: "/projects/hotbun.jpg",
-      alt: "HOT BUN homepage with the headline Smashed. Stacked. Sauced. next to a double cheeseburger",
-    },
-    gallery: [],
-    galleryStyle: "browser",
-    liveUrl: "https://hot-bun.vercel.app/",
-    links: [],
-  },
-  {
     slug: "kaleem-overseas",
     name: "Kaleem Overseas Consultants",
     kind: "Visa consultancy",
@@ -365,6 +414,62 @@ export const projects: Project[] = [
     gallery: [],
     galleryStyle: "browser",
     liveUrl: "", // TODO: the live Kaleem Overseas URL
+    links: [],
+  },
+  {
+    slug: "pop-and-pour",
+    name: "Pop & Pour",
+    kind: "Puzzle game",
+    status: "live",
+    categories: ["mobile"],
+    summary:
+      "Neon color-sort puzzle game live on Google Play: four play styles, hundreds of levels on a chapter map, daily challenges, rewards, quests and a collectible garage.",
+    tagline: "A neon color-sort puzzle with four ways to play — live on Google Play.",
+    problem: {
+      heading: "Sort puzzles are easy to start and easy to forget.",
+      body: "Pop & Pour keeps players coming back: four play styles — balls, bangles, candies and liquid — hundreds of levels laid out on a chapter-based map, plus daily challenges, rewards, quests and a garage to collect and decorate. It's built with Flutter and the Flame engine, measured with Firebase, and monetised with AdMob and in-app purchases.",
+    },
+    layers: [
+      {
+        label: "Gameplay",
+        items: [
+          "Four play styles: balls, bangles, candies and liquid",
+          "Hundreds of levels on a chapter-based level map",
+          "Move counts and star ratings per level",
+          "Undo, hint and extra-tube power-ups",
+        ],
+      },
+      {
+        label: "Engagement",
+        items: ["Daily challenges and daily rewards", "Quests and chests", "A collectible garage to decorate"],
+      },
+      {
+        label: "Services",
+        items: [
+          "Firebase Analytics, Crashlytics and Remote Config",
+          "Google AdMob ads",
+          "In-app purchases",
+          "Published on Google Play",
+        ],
+      },
+    ],
+    stackNotes: { logic: "Flutter · Flame engine", data: "Firebase · AdMob · IAP" },
+    tags: ["Flutter", "Flame", "Firebase"],
+    stack: ["Flutter", "Flame", "Firebase", "AdMob", "In-app purchases"],
+    role: "Design & full build", // TODO: change if your role was different
+    cover: {
+      src: "/projects/pop-and-pour.jpg",
+      alt: "Pop & Pour promo: neon logo and three phones showing the tube, ball and bangle sorting levels",
+    },
+    promo: {
+      src: "/projects/pop-and-pour.jpg",
+      alt: "Pop & Pour promo: neon logo and three phones showing the tube, ball and bangle sorting levels",
+    },
+    platform: "Android · Google Play",
+    gallery: [],
+    galleryStyle: "phone",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.fahad.colorsort",
+    liveLabel: "Get it on Google Play",
     links: [],
   },
   {
@@ -418,6 +523,7 @@ export const projects: Project[] = [
       { src: "/projects/app-3.jpg", alt: "Insights screen with a three-month mood chart and the most logged moods" },
     ],
     galleryStyle: "phone",
+    platform: "Flutter app",
     liveUrl: "",
     links: [
       { label: "GitHub", href: "" }, // TODO

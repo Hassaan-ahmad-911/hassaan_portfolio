@@ -10,7 +10,7 @@ export function PulseDot({ className }: { className?: string }) {
       className={cn(
         // Positioned so the ring can sit on top; callers may pass their own `absolute` placement.
         !className?.includes("absolute") && "relative",
-        "inline-block size-2 shrink-0 rounded-full bg-strong after:absolute after:inset-0 after:animate-pulse-ring after:rounded-full after:bg-strong",
+        "inline-block size-2 shrink-0 rounded-full bg-accent after:absolute after:inset-0 after:animate-pulse-ring after:rounded-full after:bg-accent",
         className,
       )}
     />
@@ -65,10 +65,10 @@ export function SectionHeading({
     <div className="flex flex-wrap items-end justify-between gap-6">
       <div className="flex flex-col gap-4">
         <p className="eyebrow">
-          {index} — {label}
+          <span className="text-accent-ink">{index}</span> — {label}
         </p>
         <h2 id={id} className="text-[clamp(2.125rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
-          {lead} <span className="serif-italic">{emphasis}</span>
+          {lead} <span className="serif-italic text-accent-ink">{emphasis}</span>
         </h2>
       </div>
       {aside}

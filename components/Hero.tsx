@@ -18,11 +18,57 @@ function RisingLine({ text, delay, accent }: { text: string; delay: number; acce
         </span>
       ))}
       {accent && (
-        <span className="intro-rise text-dim" style={d(delay + letters.length * 0.035 + 0.04)}>
+        <span className="intro-rise text-accent" style={d(delay + letters.length * 0.035 + 0.04)}>
           {accent}
         </span>
       )}
     </span>
+  );
+}
+
+/** Words the greeting cycles through; the first is repeated at the end so the loop is seamless. */
+const GREETINGS = ["Hello", "Hi there", "Assalam-o-Alaikum", "Hello"];
+
+/** "👋 Hello, I'm" above the name — a waving hand and a greeting that changes every few seconds. */
+function Greeting() {
+  return (
+    <p
+      className="intro-fade-up flex items-center gap-3 text-[clamp(1.25rem,2.3vw,1.75rem)] font-medium tracking-[-0.02em]"
+      style={d(0.05)}
+    >
+      <span
+        aria-hidden="true"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent ring-1 ring-accent/15 sm:size-12"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="origin-[70%_80%] animate-[wave_2.6s_ease-in-out_0.8s_infinite]"
+        >
+          <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+          <path d="M14 10V4a2 2 0 0 0-4 0v2" />
+          <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+        </svg>
+      </span>
+      <span className="sr-only">Hello, I&apos;m</span>
+      <span aria-hidden="true" className="block h-[1.3em] overflow-hidden leading-[1.3em]">
+        <span className="greet-cycle block">
+          {GREETINGS.map((g, i) => (
+            <span key={i} className="block h-[1.3em] whitespace-nowrap">
+              <span className="text-accent-ink">{g}</span>
+              <span className="font-normal text-muted">, I&apos;m</span>
+            </span>
+          ))}
+        </span>
+      </span>
+    </p>
   );
 }
 
@@ -32,7 +78,7 @@ function Pitch() {
   return (
     <>
       {before}
-      <span className="serif-italic text-[1.15em] text-strong">{profile.pitchEmphasis}</span>
+      <span className="serif-italic text-[1.15em] text-accent-ink">{profile.pitchEmphasis}</span>
       {after}
     </>
   );
@@ -44,10 +90,10 @@ export function Hero() {
 
   return (
     <section id="top" aria-label="Introduction" className="relative overflow-hidden">
-      {/* Soft grey glow behind the portrait so the white hero doesn't feel flat (off in dark theme) */}
+      {/* Soft indigo / violet glows so the hero has depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_60%_at_76%_46%,var(--hero-glow),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_55%_at_76%_42%,var(--hero-glow),transparent_72%),radial-gradient(30%_40%_at_8%_8%,var(--hero-glow-2),transparent_70%)]"
       />
       {/* 12-column grid lines that draw down on load */}
       <div
@@ -69,11 +115,14 @@ export function Hero() {
             <span aria-hidden="true" className="ml-1.5 inline-block h-[13px] w-[7px] animate-blink bg-muted align-[-2px]" />
           </p>
 
-          <h1 className="text-[clamp(4.5rem,11vw,10.25rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
-            <span className="sr-only">{profile.name}</span>
-            <RisingLine text={first} delay={0.1} />
-            <RisingLine text={last} delay={0.25} accent="." />
-          </h1>
+          <div className="flex flex-col gap-4 sm:gap-5">
+            <Greeting />
+            <h1 className="text-[clamp(4.5rem,11vw,10.25rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
+              <span className="sr-only">{profile.name}</span>
+              <RisingLine text={first} delay={0.15} />
+              <RisingLine text={last} delay={0.3} accent="." />
+            </h1>
+          </div>
 
           <p
             className="intro-fade-up max-w-[620px] text-[clamp(1.2rem,2.1vw,1.625rem)] font-light leading-[1.4] text-fg-2"
@@ -83,7 +132,7 @@ export function Hero() {
           </p>
 
           <div className="intro-fade-up flex flex-wrap items-center gap-3.5" style={d(0.5)}>
-            <MagneticButton href="#work">
+            <MagneticButton href="#websites">
               View work
               <ArrowDown className="transition-[translate] duration-500 ease-out-expo group-hover:translate-y-0.5" />
             </MagneticButton>

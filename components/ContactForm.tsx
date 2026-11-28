@@ -13,7 +13,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 const inputClass =
-  "w-full rounded-[10px] border bg-raised px-3.5 text-base text-fg placeholder:text-subtle transition-colors duration-200 hover:border-dim focus-visible:border-fg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-fg/10";
+  "w-full rounded-[10px] border bg-raised px-3.5 text-base text-fg placeholder:text-subtle transition-colors duration-200 hover:border-dim focus-visible:border-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/20";
 
 function validate(data: FormData): Errors {
   const errors: Errors = {};
@@ -171,7 +171,7 @@ export function ContactForm() {
                     key={n}
                     className={cn(
                       "relative inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 font-mono text-xs transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
-                      need === n ? "border-fg bg-fg text-ink" : "border-line-3 text-muted hover:border-dim hover:text-fg",
+                      need === n ? "border-accent bg-accent text-on-accent" : "border-line-3 text-muted hover:border-dim hover:text-fg",
                     )}
                   >
                     <input

@@ -69,13 +69,15 @@ export function About() {
     <section id="about" aria-labelledby="about-h" className="bg-ink-2">
       <div className="mx-auto flex max-w-7xl flex-wrap items-start gap-12 px-4 py-24 sm:px-8 md:gap-16 md:py-[120px]">
         <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
-          <p className="eyebrow">02 — About</p>
+          <p className="eyebrow">
+            <span className="text-accent-ink">03</span> — About
+          </p>
           <CodeCard />
         </Reveal>
 
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-9">
           <Reveal as="h2" id="about-h" className="text-[clamp(2.125rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
-            {profile.aboutHeading.lead} <span className="serif-italic text-strong">{profile.aboutHeading.emphasis}</span>{" "}
+            {profile.aboutHeading.lead} <span className="serif-italic text-accent-ink">{profile.aboutHeading.emphasis}</span>{" "}
             <span className="text-subtle">{profile.aboutHeading.tail}</span>
           </Reveal>
           <Reveal as="p" delay={0.1} className="max-w-[680px] text-lg leading-[1.65] text-muted">

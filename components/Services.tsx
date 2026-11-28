@@ -25,7 +25,7 @@ export function Services({ standalone = false }: { standalone?: boolean }) {
       >
         {!standalone && (
           <Reveal>
-            <SectionHeading index="04" label="Services" id="services-h" lead="What I can build" emphasis="for you." />
+            <SectionHeading index="05" label="Services" id="services-h" lead="What I can build" emphasis="for you." />
           </Reveal>
         )}
 

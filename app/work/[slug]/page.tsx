@@ -42,6 +42,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 /** Cover image with the exploded-stack hover: the shot lifts, layer plates slide out below. */
 function Cover({ project }: { project: Project }) {
+  if (project.promo) {
+    return (
+      <div className="mx-auto max-w-[1000px] px-4 sm:px-8">
+        <div className="intro-fade-up overflow-hidden rounded-2xl border border-line-3 shadow-(--shadow-card-hover)" style={delay(0.4)}>
+          <div className="relative aspect-video">
+            <Image src={project.promo.src} alt={project.promo.alt} fill preload sizes="(max-width: 1000px) 92vw, 940px" className="object-cover" />
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (project.galleryStyle === "phone") {
     const shots = project.gallery.length ? project.gallery : [project.cover];
     return (
@@ -192,7 +203,7 @@ export default async function ProjectPage({ params }: Params) {
               <dd className="mt-2 flex flex-wrap gap-2.5">
                 {project.liveUrl && (
                   <MagneticButton href={project.liveUrl} external className="min-h-11 px-[18px] text-sm">
-                    Visit live <ArrowUpRight size={14} />
+                    {project.liveLabel ?? "Visit live"} <ArrowUpRight size={14} />
                   </MagneticButton>
                 )}
                 {extraLinks.map((l) => (
