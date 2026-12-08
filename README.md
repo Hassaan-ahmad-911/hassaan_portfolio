@@ -3,7 +3,7 @@
 Personal portfolio for a full stack developer (Django · Next.js · Flutter · AI).
 Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and **Framer Motion**.
 
-- Clean light design with an indigo accent; "cross-section" project cards: every project is shown as a stack of layers (interface → logic → data)
+- Black & white "bold editorial" design, laid out like a printed portfolio: a big condensed title on every section, the cut-out photo standing in front of the hero title, outlined pill buttons
 - Load-in sequence, scroll reveals, magnetic buttons, cursor spotlight on cards, animated project filter
 - Respects `prefers-reduced-motion`, keyboard accessible, WCAG AA contrast
 - SEO: metadata, generated Open Graph image, Person JSON-LD, sitemap and robots.txt
@@ -138,7 +138,7 @@ public/                 me.jpg, projects/*.jpg
 
 ## Design notes
 
-- **Palette:** dark by default — near-black `#0A0A0B` pages with one indigo accent (`#818CF8` on dark, `#4F46E5` on light) for primary buttons, highlights and soft glows. A header toggle switches to the light theme (white `#FFFFFF` with `#F7F7F8` alternate sections); the choice is saved in localStorage. The Mobile apps section is a deep indigo band and the footer is dark in both themes. All colours are role tokens in `app/globals.css` (`ink` = background, `fg` = text, `accent` = indigo), so components never hard-code colours. All text passes WCAG AA in both themes.
-- **Type:** Geist (headings/body), Geist Mono (labels, "drawing notes"), Instrument Serif italic (one emphasised phrase per heading).
+- **Palette:** monochrome only — near-black `#0A0A0A` with a soft grey radial vignette on every section (`bg-poster` in `app/globals.css`), white text, `#CFCFCF` body copy and a faint film-grain overlay. No colour accents in the interface; project screenshots always show in full colour. All text passes WCAG AA.
+- **Type:** Anton for display headings in three shared sizes (`display-hero`, `display-section`, `display-card` in `app/globals.css`) and Montserrat for labels, buttons and body text.
 - **Motion:** expo-out easing, transform/opacity only. Entrance and scroll reveals are CSS (they paint immediately and cost no JavaScript); Framer Motion handles the interactive parts — magnetic buttons, card spotlight, project filter layout animation, scroll progress, timeline line, mobile menu and form states — and is lazy-loaded.
 - **Reduced motion:** with the OS setting on, everything appears in its final state without movement.

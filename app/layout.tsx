@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Anton, Instrument_Serif, Montserrat } from "next/font/google";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/MotionProvider";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -8,16 +8,16 @@ import { contact, profile, seo } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-// Only Geist is preloaded; the mono and serif accents swap in a moment later.
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", preload: false });
+// Anton: the giant condensed headings. Montserrat (variable): labels, buttons and body text.
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
+// Instrument Serif italic: only the rotating word in the hero ("I build Web Apps").
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: "italic",
   variable: "--font-instrument-serif",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -41,15 +41,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Matches the default (dark) page background; the theme toggle updates it on a switch.
-  themeColor: "#0a0a0b",
+  themeColor: "#0a0a0a",
 };
 
-/**
- * Runs before first paint: dark is the default; a saved choice from the header toggle
- * wins, so the page never flashes the wrong colours. Also marks that JS is running.
- */
-const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="dark";d.setAttribute("data-theme",t);d.classList.add("js")})()`;
+/** Runs before first paint: marks that JS is running, so CSS may hide scroll-reveal content. */
+const jsScript = `document.documentElement.classList.add("js")`;
 
 function PersonJsonLd() {
   const sameAs = [contact.github, contact.linkedin, contact.upwork].filter(Boolean);
@@ -81,22 +77,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="dark"
       data-scroll-behavior="smooth"
-      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${anton.variable} ${montserrat.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* The site supports both schemes itself; CSS sets "light only" / "dark only" on <html>
-            so phone browsers' forced dark modes don't recolour it. */}
-        <meta name="color-scheme" content="light dark" />
-        {/* Theme before first paint + the "js" class that lets CSS hide scroll-reveal content. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* One dark design; "only" (in CSS too) keeps phone browsers from recolouring it. */}
+        <meta name="color-scheme" content="dark only" />
+        <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body>
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-fg px-4 py-3 text-sm font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[80] rounded-full bg-fg px-4 py-3 text-sm font-bold uppercase text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>

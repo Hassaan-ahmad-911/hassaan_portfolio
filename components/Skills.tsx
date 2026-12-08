@@ -1,89 +1,71 @@
 import Link from "next/link";
-import { projects, skills } from "@/data/portfolio";
+import { pages, projects, skills } from "@/data/portfolio";
 import { cn } from "@/lib/site";
-import { Chip, SectionHeading } from "./ui/Primitives";
+import { Chip } from "./ui/Primitives";
 import { Reveal } from "./ui/Reveal";
+import { Section } from "./ui/Section";
 
-/** Indents each layer a little more than the one above, like strata — flattened on small screens. */
-const indent = ["", "md:ml-6", "md:ml-12", "md:ml-[72px]", "md:ml-24"];
-
-/** `standalone`: rendered on its own page under a PageHeader, so the in-page heading is dropped. */
-export function Skills({ standalone = false }: { standalone?: boolean }) {
+/** The five skill layers as a grid of thin-bordered panels with pill tags. */
+function SkillGrid() {
   return (
-    <section
-      id="skills"
-      aria-labelledby={standalone ? undefined : "skills-h"}
-      aria-label={standalone ? "Skills by layer" : undefined}
-      className={cn(!standalone && "border-t border-line")}
-    >
-      <div
-        className={cn(
-          "mx-auto flex max-w-7xl flex-col gap-12 px-4 sm:px-8",
-          standalone ? "py-16 md:py-24" : "py-24 md:py-[120px]",
-        )}
-      >
-        {!standalone && (
-          <Reveal>
-            <SectionHeading
-              index="04"
-              label="Skills"
-              id="skills-h"
-              lead="The stack,"
-              emphasis="in cross-section."
-              aside={
-                <p className="max-w-[380px] text-[15px] leading-relaxed text-muted">
-                  Five layers, top to bottom. Hover one to pull it out of the stack.
-                </p>
-              }
-            />
-          </Reveal>
-        )}
-
-        <ol className="flex flex-col gap-2.5">
-          {skills.map((s, i) => {
-            const used = s.usedIn
-              .map((slug) => projects.find((p) => p.slug === slug))
-              .filter((p): p is (typeof projects)[number] => Boolean(p));
-            return (
-              <Reveal
-                as="li"
-                key={s.group}
-                delay={i * 0.06}
-                className={cn(
-                  "group flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[10px] border p-5 shadow-(--shadow-card) transition-[translate,border-color,background-color] duration-500 ease-out-expo hover:translate-x-3.5 hover:border-dim hover:bg-surface-3 sm:px-[26px] sm:py-[22px]",
-                  i === 0 ? "border-line-3 bg-surface-2" : "border-line-2 bg-surface",
-                  i === skills.length - 1 && "border-dashed bg-transparent shadow-none",
-                  indent[i],
-                )}
-              >
-                <span className="w-11 font-mono text-xs text-subtle transition-colors group-hover:text-strong">{s.layer}</span>
-                <h3 className="w-36 text-xl font-medium">{s.group}</h3>
-                <ul className="flex flex-[1_1_360px] flex-wrap gap-2" aria-label={`${s.group} skills`}>
-                  {s.items.map((item) => (
-                    <li key={item}>
-                      <Chip>{item}</Chip>
-                    </li>
+    <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {skills.map((s, i) => {
+        const used = s.usedIn
+          .map((slug) => projects.find((p) => p.slug === slug))
+          .filter((p): p is (typeof projects)[number] => Boolean(p));
+        return (
+          <Reveal
+            as="li"
+            key={s.group}
+            delay={(i % 3) * 0.08}
+            className={cn(
+              "group flex flex-col gap-6 border border-white/25 p-6 transition-colors duration-500 hover:border-white sm:p-8",
+              i === skills.length - 1 && "border-dashed",
+            )}
+          >
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="display-card text-white">{s.group}</h3>
+              <span className="label">{s.layer}</span>
+            </div>
+            <ul className="flex flex-wrap gap-2" aria-label={`${s.group} skills`}>
+              {s.items.map((item) => (
+                <li key={item}>
+                  <Chip>{item}</Chip>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto border-t border-white/15 pt-4 text-xs font-medium text-subtle">
+              <span className="label mr-2">Used in</span>
+              {used.length === 0
+                ? "Everything"
+                : used.map((p, j) => (
+                    <span key={p.slug}>
+                      {j > 0 && " · "}
+                      <Link href={`/work/${p.slug}`} className="text-fg-2 underline-offset-4 hover:text-white hover:underline">
+                        {p.name}
+                      </Link>
+                    </span>
                   ))}
-                </ul>
-                <p className="font-mono text-xs text-subtle">
-                  <span aria-hidden="true">→ </span>
-                  <span className="sr-only">Used in: </span>
-                  {used.length === 0
-                    ? "everything"
-                    : used.map((p, j) => (
-                        <span key={p.slug}>
-                          {j > 0 && " · "}
-                          <Link href={`/work/${p.slug}`} className="text-muted underline-offset-4 hover:text-strong hover:underline">
-                            {p.name}
-                          </Link>
-                        </span>
-                      ))}
-                </p>
-              </Reveal>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
+            </p>
+          </Reveal>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** `standalone`: rendered on its own page under a PageHeader, so the giant title is dropped. */
+export function Skills({ standalone = false }: { standalone?: boolean }) {
+  if (standalone) {
+    return (
+      <section aria-label="Skills by layer" className="mx-auto max-w-[1600px] px-4 py-16 sm:px-8 md:py-24">
+        <SkillGrid />
+      </section>
+    );
+  }
+  return (
+    <Section id="skills" title="Skillset" label="Skills — five layers" labelRight="Interface → data → AI" intro={pages.skills.intro} light={["75%", "30%"]}>
+      <SkillGrid />
+    </Section>
   );
 }

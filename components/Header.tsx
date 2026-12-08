@@ -6,15 +6,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, profile } from "@/data/portfolio";
 import { cn, easeOutExpo } from "@/lib/site";
-import { ThemeToggle } from "./ThemeToggle";
-import { Close, Menu } from "./ui/Icons";
 import { MagneticButton } from "./ui/MagneticButton";
-import { PulseDot } from "./ui/Primitives";
 
 /** A nav item is active on its own page and on any page below it (e.g. /work/kammer). */
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
+
+/** Nav pill: outlined on hover, filled white when it's the current page. */
+const navPill =
+  "inline-flex min-h-10 items-center rounded-full border-2 px-4 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors duration-300";
 
 export function Header() {
   const pathname = usePathname();
@@ -23,7 +24,7 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
-  // The bottom border only appears once the page has scrolled (React skips same-value updates).
+  // The bottom rule only appears once the page has scrolled (React skips same-value updates).
   const [scrolled, setScrolled] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
   useEffect(() => setScrolled(window.scrollY > 8), []);
@@ -52,22 +53,22 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b bg-ink/80 backdrop-blur-md transition-colors duration-300",
-        scrolled || open ? "border-line" : "border-transparent",
+        "sticky top-0 z-40 border-b bg-ink/75 backdrop-blur-md transition-colors duration-300",
+        scrolled || open ? "border-white/15" : "border-transparent",
       )}
     >
-      <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-8">
-        <Link href="/" className="flex min-h-11 items-center gap-3">
+      <nav aria-label="Primary" className="mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-4 py-3 sm:px-8">
+        <Link href="/" className="group flex min-h-11 items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid size-10 place-items-center rounded-[10px] border border-line-4 font-mono text-[13px] font-medium"
+            className="grid size-11 place-items-center rounded-full border-2 border-white font-display text-[17px] tracking-normal transition-colors duration-300 group-hover:bg-white group-hover:text-ink"
           >
             {profile.initials}
           </span>
-          <span className="sr-only text-[15px] font-medium sm:not-sr-only">{profile.name}</span>
+          <span className="sr-only text-xs font-bold uppercase tracking-[0.08em] sm:not-sr-only">{profile.name}</span>
         </Link>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-1.5 lg:flex">
           {nav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -76,10 +77,10 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative py-3 text-sm transition-colors hover:text-fg after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:bg-accent after:transition-transform after:duration-500 after:ease-out-expo",
+                    navPill,
                     active
-                      ? "text-fg after:scale-x-100"
-                      : "text-muted after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100",
+                      ? "border-white bg-white text-ink"
+                      : "border-transparent text-fg-2 hover:border-white hover:text-white",
                   )}
                 >
                   {item.label}
@@ -89,34 +90,26 @@ export function Header() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3 sm:gap-4">
-          {profile.available && (
-            <span className="hidden items-center gap-2.5 font-mono text-xs text-muted md:inline-flex">
-              <PulseDot />
-              {profile.availabilityLabel}
-            </span>
-          )}
-          <MagneticButton href="/contact" className="hidden min-h-11 px-[18px] text-sm sm:inline-flex">
+        <div className="flex items-center gap-3">
+          <MagneticButton href="/contact" className="hidden min-h-11 px-5 sm:inline-flex">
             Let&apos;s talk
           </MagneticButton>
-          <ThemeToggle />
           <button
             ref={toggleRef}
             type="button"
-            className="grid size-11 place-items-center rounded-[10px] border border-line-4 lg:hidden"
+            className="inline-flex min-h-11 items-center rounded-full border-2 border-white px-5 text-[11px] font-bold uppercase tracking-[0.08em] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <Close size={20} /> : <Menu size={20} />}
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </nav>
 
       <m.span
         aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-white"
         style={{ scaleX: progress }}
       />
 
@@ -125,47 +118,42 @@ export function Header() {
           <m.div
             id="mobile-menu"
             ref={menuRef}
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-            transition={{ duration: 0.45, ease: easeOutExpo }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] border-b border-line bg-ink px-4 pb-10 pt-6 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            transition={{ duration: 0.4, ease: easeOutExpo }}
+            className="bg-poster absolute inset-x-0 top-full flex h-[calc(100dvh-4.25rem)] flex-col justify-between overflow-y-auto border-b border-white/15 px-4 pb-10 pt-6 [--vx:30%] [--vy:40%] lg:hidden"
           >
             <ul className="flex flex-col">
               {nav.map((item, i) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <m.li
-                    key={item.href}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 + i * 0.05, duration: 0.5, ease: easeOutExpo }}
-                  >
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "flex min-h-16 items-center justify-between border-b border-line-2 text-3xl font-medium tracking-tight",
-                        active ? "text-fg" : "text-fg-2",
-                      )}
+                  <li key={item.href} className="overflow-hidden border-b border-white/15">
+                    <m.div
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      transition={{ delay: 0.04 + i * 0.05, duration: 0.6, ease: easeOutExpo }}
                     >
-                      <span className="flex items-center gap-3">
-                        {active && <span aria-hidden="true" className="size-2 rounded-full bg-accent" />}
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                          "flex min-h-[4.5rem] items-center justify-between display-section",
+                          active ? "text-white" : "text-fg-2",
+                        )}
+                      >
                         {item.label}
-                      </span>
-                      <span className="font-mono text-xs text-subtle">0{i + 1}</span>
-                    </Link>
-                  </m.li>
+                        <span className="label">0{i + 1}</span>
+                      </Link>
+                    </m.div>
+                  </li>
                 );
               })}
             </ul>
-            {profile.available && (
-              <p className="mt-8 inline-flex items-center gap-2.5 font-mono text-xs text-muted">
-                <PulseDot />
-                {profile.availabilityLabel}
-              </p>
-            )}
+            <MagneticButton href="/contact" className="mt-8 self-start">
+              Let&apos;s talk
+            </MagneticButton>
           </m.div>
         )}
       </AnimatePresence>

@@ -1,19 +1,19 @@
-import Image from "next/image";
 import type { ComponentType, SVGProps } from "react";
-import { contact, profile } from "@/data/portfolio";
-import { cn, whatsappLink } from "@/lib/site";
+import { contact, pages, profile } from "@/data/portfolio";
+import { whatsappLink } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
-import { Briefcase, Download, Github, Linkedin, Whatsapp } from "./ui/Icons";
+import { Briefcase, Download, Github, Linkedin, Mail, Whatsapp } from "./ui/Icons";
+import { buttonClasses } from "./ui/button-styles";
 import { PulseDot } from "./ui/Primitives";
 import { Reveal } from "./ui/Reveal";
-import { DrawUnderline } from "./ui/DrawUnderline";
+import { Section } from "./ui/Section";
 
 type Social = { label: string; href: string; icon: ComponentType<SVGProps<SVGSVGElement> & { size?: number }>; download?: boolean };
 
-/** `standalone`: rendered on its own page under a PageHeader, so the big in-page heading is dropped. */
-export function Contact({ standalone = false }: { standalone?: boolean }) {
+function Details() {
   const socials: Social[] = (
     [
+      { label: "Email", href: contact.email ? `mailto:${contact.email}` : "", icon: Mail },
       {
         label: "WhatsApp",
         href: contact.whatsapp ? whatsappLink(contact.whatsapp, contact.whatsappMessage) : "",
@@ -27,92 +27,75 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
   ).filter((s) => s.href);
 
   return (
-    <section
-      id="contact"
-      aria-labelledby={standalone ? undefined : "contact-h"}
-      aria-label={standalone ? "Contact details and form" : undefined}
-      className={cn(!standalone && "border-t border-line")}
-    >
-      <div
-        className={cn(
-          "mx-auto flex max-w-7xl flex-col gap-14 px-4 pb-24 sm:px-8 md:gap-16",
-          standalone ? "pt-16 md:pt-24" : "pt-24 md:pt-[120px]",
-        )}
-      >
-        {!standalone && (
-          <Reveal
-            as="h2"
-            id="contact-h"
-            className="max-w-[1100px] text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]"
+    <Reveal className="flex min-w-0 flex-[1_1_380px] flex-col gap-8">
+      <div className="flex flex-col gap-2">
+        <p className="label inline-flex items-center gap-2.5 text-fg">
+          {profile.available && <PulseDot />}
+          {profile.replyTime}
+        </p>
+        {contact.email && (
+          <a
+            href={`mailto:${contact.email}`}
+            className="self-start text-[clamp(1.05rem,1.5vw,1.4rem)] [overflow-wrap:anywhere] font-extrabold tracking-[-0.01em] text-white underline decoration-white/30 decoration-2 underline-offset-[6px] transition-colors hover:decoration-white"
           >
-            Have a product in mind?{" "}
-            <span className="serif-italic relative inline-block font-normal text-accent-ink">
-              Let&apos;s build it.
-              <DrawUnderline />
-            </span>
-          </Reveal>
+            {contact.email}
+          </a>
         )}
-
-        <div className="flex flex-wrap gap-12 md:gap-16">
-          <Reveal className="flex min-w-0 flex-[1_1_320px] flex-col gap-7">
-            <div className="flex items-center gap-4">
-              <span className="relative inline-block">
-                <Image
-                  src={profile.photo.src}
-                  alt=""
-                  width={64}
-                  height={64}
-                  className="size-16 rounded-full border border-line-4 object-cover object-[50%_25%] grayscale"
-                />
-                {profile.available && (
-                  <PulseDot className="absolute bottom-0.5 right-0.5 size-2.5 outline-[3px] outline-ink" />
-                )}
-              </span>
-              <div>
-                <p className="text-[17px] font-medium">{profile.name}</p>
-                <p className="mt-1 font-mono text-xs text-muted">{profile.replyTime}</p>
-              </div>
-            </div>
-
-            {contact.email && (
-              <a
-                href={`mailto:${contact.email}`}
-                className="relative self-start break-all pb-1.5 text-[clamp(1.25rem,2.4vw,1.625rem)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-fg after:transition-transform after:duration-500 after:ease-out-expo hover:after:origin-left hover:after:scale-x-100"
-              >
-                {contact.email}
-              </a>
-            )}
-            {contact.whatsapp && (
-              <a
-                href={`tel:${contact.whatsapp.replace(/\s/g, "")}`}
-                className="-mt-3 inline-flex self-start font-mono text-sm text-muted hover:text-strong"
-              >
-                {contact.whatsapp}
-              </a>
-            )}
-
-            {socials.length > 0 && (
-              <ul className="grid grid-cols-2 gap-2.5">
-                {socials.map(({ label, href, icon: Icon, download }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(download ? { download: "" } : { target: "_blank", rel: "noopener noreferrer" })}
-                      className="group relative isolate flex min-h-[52px] items-center gap-2.5 overflow-hidden rounded-[10px] border border-line-4 px-4 text-sm transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-fg before:transition-transform before:duration-500 before:ease-out-expo hover:border-fg hover:text-ink hover:before:translate-y-0"
-                    >
-                      <Icon size={18} />
-                      {label}
-                      {!download && <span className="sr-only">(opens in a new tab)</span>}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Reveal>
-
-          <ContactForm />
-        </div>
+        {contact.whatsapp && (
+          <a
+            href={`tel:${contact.whatsapp.replace(/\s/g, "")}`}
+            className="self-start text-sm font-semibold tracking-wide text-muted hover:text-white"
+          >
+            {contact.whatsapp}
+          </a>
+        )}
       </div>
-    </section>
+
+      {socials.length > 0 && (
+        <ul className="grid grid-cols-2 gap-3">
+          {socials.map(({ label, href, icon: Icon, download }) => {
+            const external = !download && !href.startsWith("mailto:");
+            return (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(download ? { download: "" } : external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={buttonClasses("solid", "w-full justify-start px-5")}
+                >
+                  <Icon size={16} />
+                  {label}
+                  {external && <span className="sr-only">(opens in a new tab)</span>}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Reveal>
+  );
+}
+
+function Body() {
+  return (
+    <div className="flex flex-wrap gap-12 md:gap-16">
+      <Details />
+      <ContactForm />
+    </div>
+  );
+}
+
+/** `standalone`: rendered on its own page under a PageHeader, so the giant title is dropped. */
+export function Contact({ standalone = false }: { standalone?: boolean }) {
+  if (standalone) {
+    return (
+      <section aria-label="Contact details and form" className="mx-auto max-w-[1600px] px-4 py-16 sm:px-8 md:py-24">
+        <Body />
+      </section>
+    );
+  }
+  return (
+    <Section id="contact" title="Contact" label="Have a product in mind?" labelRight="Let's build it" intro={pages.contact.intro} light={["50%", "25%"]}>
+      <Body />
+    </Section>
   );
 }

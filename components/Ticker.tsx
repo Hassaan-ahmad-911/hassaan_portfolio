@@ -5,10 +5,10 @@ import { cn } from "@/lib/site";
 export function Ticker() {
   const items = [...ticker, ...ticker];
   return (
-    <div aria-hidden="true" className="group mask-fade-x overflow-hidden border-y border-line py-5 sm:py-6">
-      <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap text-3xl font-medium tracking-[-0.03em] group-hover:[animation-play-state:paused] sm:gap-11 sm:text-[44px]">
+    <div aria-hidden="true" className="group mask-fade-x overflow-hidden border-y border-white/15 bg-ink py-5 sm:py-6">
+      <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap font-display text-[44px] leading-none group-hover:[animation-play-state:paused] sm:gap-12 sm:text-[64px]">
         {items.map((item, i) => (
-          <span key={i} className={cn(i % 2 === 1 && "text-outline")}>
+          <span key={i} className={cn(i % 2 === 1 ? "text-outline" : "text-white")}>
             {item}
           </span>
         ))}

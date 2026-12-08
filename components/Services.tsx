@@ -1,80 +1,48 @@
-import Link from "next/link";
-import type { ComponentType, SVGProps } from "react";
-import { services } from "@/data/portfolio";
-import { cn } from "@/lib/site";
-import { ArrowRight, Globe, Layers, ScanFace, Smartphone } from "./ui/Icons";
-import { SectionHeading } from "./ui/Primitives";
+import { pages, services } from "@/data/portfolio";
 import { Reveal } from "./ui/Reveal";
+import { Section } from "./ui/Section";
 
-const icons: ComponentType<SVGProps<SVGSVGElement> & { size?: number }>[] = [Layers, Smartphone, ScanFace, Globe];
-
-/** `standalone`: rendered on its own page under a PageHeader, so the in-page heading is dropped. */
-export function Services({ standalone = false }: { standalone?: boolean }) {
+/** Four services in a 2×2 grid of thin white rules. */
+function ServiceGrid() {
   return (
-    <section
-      id="services"
-      aria-labelledby={standalone ? undefined : "services-h"}
-      aria-label={standalone ? "Services" : undefined}
-      className={cn(!standalone && "border-t border-line bg-ink-2")}
-    >
-      <div
-        className={cn(
-          "mx-auto flex max-w-7xl flex-col gap-12 px-4 sm:px-8",
-          standalone ? "py-16 md:py-24" : "py-24 md:py-[120px]",
-        )}
-      >
-        {!standalone && (
-          <Reveal>
-            <SectionHeading index="05" label="Services" id="services-h" lead="What I can build" emphasis="for you." />
-          </Reveal>
-        )}
+    <ul className="grid border-t border-white/25 md:grid-cols-2">
+      {services.map((s, i) => (
+        <Reveal
+          as="li"
+          key={s.title}
+          delay={(i % 2) * 0.08}
+          className="group flex flex-col gap-5 border-b border-white/25 py-9 md:px-8 md:odd:border-r md:odd:pl-0 md:even:pr-0"
+        >
+          <span className="label text-white">0{i + 1}</span>
+          <h3 className="display-card text-white transition-[translate] duration-500 ease-out-expo group-hover:translate-x-2">
+            {s.title}
+          </h3>
+          <p className="max-w-md text-[15px] leading-relaxed text-muted">{s.body}</p>
+          <ul className="flex flex-wrap gap-2">
+            {s.meta.map((m) => (
+              <li key={m} className="rounded-full border border-white/35 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-2">
+                {m}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+    </ul>
+  );
+}
 
-        <ul className="border-t border-line-2">
-          {services.map((s, i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <Reveal
-                as="li"
-                key={s.title}
-                delay={i * 0.06}
-                className="group relative isolate flex flex-wrap items-start gap-x-10 gap-y-4 overflow-hidden border-b border-line-2 px-2 py-7 before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-surface-3 before:transition-transform before:duration-500 before:ease-out-expo hover:before:origin-top hover:before:scale-y-100 sm:px-6"
-              >
-                <span className="w-10 pt-3 font-mono text-xs text-subtle transition-colors group-hover:text-strong">
-                  0{i + 1}
-                </span>
-                <Icon size={28} className="mt-2 text-muted transition-colors group-hover:text-strong" />
-                <div className="min-w-0 flex-[999_1_340px]">
-                  <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium tracking-[-0.02em] transition-[translate] duration-500 ease-out-expo group-hover:translate-x-3">
-                    {standalone ? (
-                      s.title
-                    ) : (
-                      // Compact homepage row: the whole row links to the Services page.
-                      <Link href="/services" className="after:absolute after:inset-0">
-                        {s.title}
-                      </Link>
-                    )}
-                  </h3>
-                  {standalone && <p className="mt-2.5 max-w-[560px] text-base leading-relaxed text-muted">{s.body}</p>}
-                </div>
-                {standalone && (
-                  <p className="flex-[1_1_200px] font-mono text-xs leading-[1.9] text-subtle">
-                    {s.meta.map((m) => (
-                      <span key={m} className="block">
-                        {m}
-                      </span>
-                    ))}
-                  </p>
-                )}
-                <ArrowRight
-                  size={28}
-                  strokeWidth={1.5}
-                  className="mt-2 hidden text-dim transition duration-500 ease-out-expo group-hover:-rotate-45 group-hover:text-strong sm:block"
-                />
-              </Reveal>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
+/** `standalone`: rendered on its own page under a PageHeader, so the giant title is dropped. */
+export function Services({ standalone = false }: { standalone?: boolean }) {
+  if (standalone) {
+    return (
+      <section aria-label="Services" className="mx-auto max-w-[1600px] px-4 py-16 sm:px-8 md:py-24">
+        <ServiceGrid />
+      </section>
+    );
+  }
+  return (
+    <Section id="services" title="Services" label="What I can build for you" labelRight={`${services.length} ways to work together`} intro={pages.services.intro} light={["30%", "35%"]}>
+      <ServiceGrid />
+    </Section>
   );
 }

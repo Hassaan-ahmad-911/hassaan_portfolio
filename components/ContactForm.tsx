@@ -13,7 +13,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 const inputClass =
-  "w-full rounded-[10px] border bg-raised px-3.5 text-base text-fg placeholder:text-subtle transition-colors duration-200 hover:border-dim focus-visible:border-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/20";
+  "w-full rounded-2xl border-2 bg-raised px-4 text-base text-white placeholder:text-subtle transition-colors duration-200 hover:border-white/75 focus-visible:border-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/15";
 
 function validate(data: FormData): Errors {
   const errors: Errors = {};
@@ -88,10 +88,10 @@ export function ContactForm() {
     ) : null;
 
   const describedBy = (key: keyof Errors) => (errors[key] ? `${uid}-${key}-err` : undefined);
-  const border = (key: keyof Errors) => (errors[key] ? "border-fg" : "border-line-4");
+  const border = (key: keyof Errors) => (errors[key] ? "border-white" : "border-white/45");
 
   return (
-    <div className="relative min-w-0 flex-[999_1_520px] rounded-2xl border border-line-2 bg-surface p-5 shadow-(--shadow-card) sm:p-8">
+    <div className="relative min-w-0 flex-[999_1_520px] border border-white/25 p-5 sm:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {status === "sent" ? (
           <m.div
@@ -106,12 +106,12 @@ export function ContactForm() {
             <span className="grid size-14 place-items-center rounded-full bg-fg text-ink">
               <Check size={26} />
             </span>
-            <h3 className="text-3xl font-medium tracking-tight">Message sent.</h3>
+            <h3 className="display-card text-white">Message sent.</h3>
             <p className="max-w-md text-muted">Thanks for reaching out — I&apos;ll get back to you within a day.</p>
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="min-h-11 font-mono text-xs text-muted underline underline-offset-4 hover:text-fg"
+              className="label min-h-11 text-fg underline underline-offset-4 hover:text-white"
             >
               Send another message
             </button>
@@ -129,7 +129,7 @@ export function ContactForm() {
           >
             <div className="flex flex-wrap gap-5">
               <div className="flex flex-[1_1_220px] flex-col gap-2">
-                <label htmlFor={`${uid}-name`} className="text-sm text-fg-2">
+                <label htmlFor={`${uid}-name`} className="label text-fg">
                   Name
                 </label>
                 <input
@@ -145,7 +145,7 @@ export function ContactForm() {
                 {fieldError("name")}
               </div>
               <div className="flex flex-[1_1_220px] flex-col gap-2">
-                <label htmlFor={`${uid}-email`} className="text-sm text-fg-2">
+                <label htmlFor={`${uid}-email`} className="label text-fg">
                   Email
                 </label>
                 <input
@@ -164,14 +164,14 @@ export function ContactForm() {
             </div>
 
             <fieldset>
-              <legend className="mb-2.5 text-sm text-fg-2">What do you need?</legend>
+              <legend className="label mb-3 text-fg">What do you need?</legend>
               <div className="flex flex-wrap gap-2">
                 {contactNeeds.map((n) => (
                   <label
                     key={n}
                     className={cn(
-                      "relative inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 font-mono text-xs transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
-                      need === n ? "border-accent bg-accent text-on-accent" : "border-line-3 text-muted hover:border-dim hover:text-fg",
+                      "relative inline-flex min-h-11 cursor-pointer items-center rounded-full border-2 px-4 text-[11px] font-bold uppercase tracking-[0.06em] transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white",
+                      need === n ? "border-white bg-white text-ink" : "border-white/40 text-fg-2 hover:border-white hover:text-white",
                     )}
                   >
                     <input
@@ -189,7 +189,7 @@ export function ContactForm() {
             </fieldset>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor={`${uid}-message`} className="text-sm text-fg-2">
+              <label htmlFor={`${uid}-message`} className="label text-fg">
                 Project details
               </label>
               <textarea
@@ -208,7 +208,7 @@ export function ContactForm() {
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="font-mono text-xs text-subtle">Sent securely via Formspree · no spam, ever</p>
+              <p className="text-xs font-medium text-subtle">Sent securely via Formspree · no spam, ever</p>
               <MagneticButton type="submit" disabled={status === "sending"} className="font-semibold disabled:opacity-70">
                 {status === "sending" ? "Sending…" : "Send message"}
                 <ArrowRight className="transition-[translate] duration-500 ease-out-expo group-hover:translate-x-1" />
@@ -217,7 +217,7 @@ export function ContactForm() {
 
             <div aria-live="polite" className="min-h-0">
               {status === "error" && serverError && (
-                <p className="flex items-start gap-2 rounded-[10px] border border-line-4 bg-raised p-3.5 text-sm text-fg">
+                <p className="flex items-start gap-2 rounded-2xl border-2 border-white/45 p-3.5 text-sm text-fg">
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
                   {serverError}
                 </p>

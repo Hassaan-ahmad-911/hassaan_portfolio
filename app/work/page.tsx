@@ -10,7 +10,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader page="work" />
-      <Work standalone />
+      <Work />
       <NextPage current="/work" />
       <Footer />
     </>

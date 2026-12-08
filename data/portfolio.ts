@@ -65,11 +65,17 @@ export const profile = {
   name: "Hassaan Ahmad",
   initials: "HA",
   role: "Full Stack Developer",
-  /** Shown under your name in the hero */
-  pitch:
-    "I build web and mobile apps end to end — with AI built in.",
-  /** The word(s) from the pitch to set in italic serif */
-  pitchEmphasis: "end to end",
+  /** Hero: "I build ___" — these words take turns (every ~2.5s) */
+  buildWords: ["Web Apps", "Mobile Apps", "AI Chatbots", "Django Backends"],
+  /** Hero: the short line under it */
+  heroLine: "End to end — from database to the last pixel.",
+  /** Hero: small stats; numbers count up on load. Leave `value` as a number. */
+  heroStats: [
+    { value: 10, decimals: 0, suffix: "+", label: "Live projects" },
+    { value: 3, decimals: 0, suffix: "", label: "Web · Mobile · AI" },
+  ],
+  /** Words in the bio set in bold white (with a drawn underline) in the hero */
+  bioHighlights: ["Django backends", "Flutter apps", "AI features"],
   available: true,
   availabilityLabel: "Available for work",
   openTo: "Freelance & full-time",
@@ -81,7 +87,7 @@ export const profile = {
   city: "Okara, Pakistan",
   photo: {
     src: "/me.jpg",
-    /** Background-removed version used by the hero particle portrait (transparent WebP). */
+    /** Background-removed version (transparent WebP) used in the hero and Introduction. */
     cutout: "/me-cutout.webp",
     alt: "Hassaan Ahmad in a black blazer and white shirt",
   },

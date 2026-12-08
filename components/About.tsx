@@ -1,109 +1,72 @@
+import Image from "next/image";
 import { profile } from "@/data/portfolio";
+import { GiantTitle } from "./ui/GiantTitle";
+import { PageLabels } from "./ui/Primitives";
 import { Reveal } from "./ui/Reveal";
 
-const str = (s: string) => <span className="text-fg-2">&quot;{s}&quot;</span>;
-
-/** The "portfolio.ts" code card — a developer's take on an intro card. */
-function CodeCard() {
-  const lines = [
-    <>
-      <span className="text-subtle">export const</span> <span className="text-strong">profile</span> = {"{"}
-    </>,
-    <>
-      {"  "}name: {str(profile.name)},
-    </>,
-    <>
-      {"  "}role: {str(profile.role)},
-    </>,
-    <>
-      {"  "}stack: [{str("Django")}, {str("Next.js")}, {str("Flutter")}],
-    </>,
-    <>
-      {"  "}ai: [{str("RAG")}, {str("Computer Vision")}],
-    </>,
-    <>
-      {"  "}experience: {str(profile.experience)},
-    </>,
-    <>
-      {"  "}projects: {str(profile.projectsCount)},
-    </>,
-    <>
-      {"  "}available: <span className="text-strong">{String(profile.available)}</span>,
-      <span aria-hidden="true" className="ml-1.5 inline-block h-[13px] w-[7px] animate-blink bg-muted align-[-2px]" />
-    </>,
-    <>{"};"}</>,
-  ];
-
-  return (
-    <figure className="m-0 overflow-hidden rounded-xl border border-line-2 bg-surface shadow-(--shadow-card)">
-      <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-line-3" />
-          <span className="size-2.5 rounded-full bg-line-3" />
-          <span className="size-2.5 rounded-full bg-line-3" />
-        </span>
-        <figcaption className="font-mono text-[11px] text-subtle">data/portfolio.ts</figcaption>
-      </div>
-      <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-[1.85] text-muted">
-        <code>
-          {lines.map((line, i) => (
-            <Reveal key={i} as="span" className="block whitespace-pre" y={10} delay={0.15 + i * 0.07}>
-              {line}
-            </Reveal>
-          ))}
-        </code>
-      </pre>
-    </figure>
-  );
-}
-
+/**
+ * Introduction: paragraphs at the top right, the black & white photo on the left,
+ * and "INTRODUCTION" along the bottom, partly behind the photo's faded edge.
+ */
 export function About() {
   const facts = [
     { label: "Experience", value: profile.experience },
     { label: "Projects", value: profile.projectsCount },
     { label: "Education", value: profile.degree, sub: profile.university },
-    { label: "Based in", value: profile.city },
+    { label: "Based in", value: profile.city, sub: profile.openTo },
   ].filter((f) => f.value);
 
   return (
-    <section id="about" aria-labelledby="about-h" className="bg-ink-2">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-start gap-12 px-4 py-24 sm:px-8 md:gap-16 md:py-[120px]">
-        <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
-          <p className="eyebrow">
-            <span className="text-accent-ink">03</span> — About
-          </p>
-          <CodeCard />
-        </Reveal>
+    <section
+      id="about"
+      aria-labelledby="about-h"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-poster [--vx:28%] [--vy:62%]"
+    >
+      <div className="mx-auto max-w-[1600px] px-4 pb-20 pt-20 sm:px-8 md:pb-24 md:pt-24">
+        <PageLabels left="About me" right={profile.role} />
 
-        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-9">
-          <Reveal as="h2" id="about-h" className="text-[clamp(2.125rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
-            {profile.aboutHeading.lead} <span className="serif-italic text-accent-ink">{profile.aboutHeading.emphasis}</span>{" "}
-            <span className="text-subtle">{profile.aboutHeading.tail}</span>
-          </Reveal>
-          <Reveal as="p" delay={0.1} className="max-w-[680px] text-lg leading-[1.65] text-muted">
-            {profile.bio}
-          </Reveal>
+        <div className="mt-10 grid items-start gap-x-12 gap-y-12 lg:grid-cols-12">
+          {/* Photo on the left (below the text on phones) */}
           <Reveal
-            as="dl"
-            delay={0.2}
-            className="flex flex-wrap gap-px overflow-hidden rounded-[10px] border border-line bg-line"
+            y={60}
+            className="photo-shadow pointer-events-none relative z-10 order-2 mx-auto w-[min(80vw,420px)] self-end lg:order-1 lg:col-span-5 lg:mx-0 lg:w-full lg:max-w-[500px]"
           >
-            {facts.map((f) => (
-              <div key={f.label} className="flex-[1_1_200px] bg-ink-2 p-[22px]">
-                <dt className="eyebrow">{f.label}</dt>
-                <dd className="mt-2 text-base leading-snug">
-                  {f.value}
-                  {f.sub && (
-                    <>
-                      <br />
-                      <span className="text-muted">{f.sub}</span>
-                    </>
-                  )}
-                </dd>
-              </div>
-            ))}
+            <Image
+              src={profile.photo.cutout}
+              alt=""
+              width={1000}
+              height={988}
+              sizes="(max-width: 1024px) 80vw, 500px"
+              className="photo-bw h-auto w-full select-none"
+              draggable={false}
+            />
           </Reveal>
+
+          {/* Paragraphs top right */}
+          <div className="order-1 flex flex-col gap-7 self-start lg:order-2 lg:col-span-7 lg:pb-28 xl:col-span-6 xl:col-start-7">
+            <Reveal as="p" className="text-[clamp(1.6rem,2.6vw,2.5rem)] font-extrabold uppercase leading-[1.08] tracking-[-0.01em] text-white">
+              {profile.aboutHeading.lead} {profile.aboutHeading.emphasis}{" "}
+              <span className="text-subtle">{profile.aboutHeading.tail}</span>
+            </Reveal>
+            <Reveal as="p" delay={0.1} className="max-w-xl text-[15px] leading-[1.75] text-muted sm:text-base">
+              {profile.bio}
+            </Reveal>
+            <Reveal as="dl" delay={0.2} className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {facts.map((f) => (
+                <div key={f.label} className="border-t border-white/25 pt-4">
+                  <dt className="label">{f.label}</dt>
+                  <dd className="mt-2 text-base font-semibold leading-snug text-white">
+                    {f.value}
+                    {f.sub && <span className="mt-1 block text-sm font-normal text-muted">{f.sub}</span>}
+                  </dd>
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
+
+        {/* The section title along the bottom, tucked under the photo's faded lower edge */}
+        <GiantTitle text="Introduction" id="about-h" className="relative z-0 -mt-[0.5em] text-white" />
       </div>
     </section>
   );
